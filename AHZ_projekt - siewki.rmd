@@ -1,0 +1,882 @@
+---
+title: "Analiza przeżycia sadzonek drzew"
+author: "Kamil Laskowski"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+  pdf_document:
+    toc: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Wstęp
+
+Analiza przeżycia drzewek z uwzględnieniem wpływu gatunku, warunków świetlnych, typów filtratu mikrobiologicznego oraz cech funkcjonalnych takich jak kolonizacja AMF, zawartość fenoli, ligniny i węglowodanów niestrukturalnych.
+
+# 1. Charakterystyka zbioru danych
+
+Charakterystyka zbioru danych
+Wybrane przez nas dane odnoszą się do siewek trzech gatunków drzew z rodzaju <b>Acer</b>, które zostały zebrane w celu zrozumienia tolerancji na cień w kontekście interakcji z mikroorganizmami oraz cech funkcjonalnych, które wpływają na ich przeżywalność w różnych warunkach oświetleniowych. Celem badania było zbadanie mechanizmów odpowiedzialnych za tolerancję na cień, co ma kluczowe znaczenie dla dynamiki społeczności leśnych.
+
+Dane te pochodzą z eksperymentu przeprowadzonego w szklarni, w którym zastosowano pełny projekt blokowy z trzema różnymi gatunkami drzew, które różnią się tolerancją na cień. <b>Siewki były hodowane w dwóch poziomach światła</b> (2% i 30% pełnego światła słonecznego), a także były poddawane działaniu różnych filtratów mikrobiologicznych. Zebrano dane dotyczące <b>1920 siewek</b>, które były monitorowane pod kątem przeżywalności co trzy dni, a także wybierano losowe podzbiory do pomiaru cech w odstępach czasowych - 3, 6 i 9 tygodni.
+
+
+#### Liczebność próby: 1920
+#### Źródło danych: https://www.kaggle.com/datasets/yekenot/tree-survival-prediction-2/data
+### Wybrane zmienne:
+#### Zmienne jakościowe:
+- **Species** — Gatunek drzewa (Acsa, Acru, Acne).
+- **Light** — Poziom światła:
+  - Low = 2% pełnego światła słonecznego
+  - High = 30% pełnego światła słonecznego
+- **Microbe**:
+  - **Small**: <20 µm filtrat
+  - **Large**: 40-250 µm filtrat
+  - **Combined**: oba filtraty
+  - **Control**: sterylizowany filtrat
+  - **None**: brak filtratu - w naszym przypadku będzie wyeliminowany ze względu na braki wartości imputowanych dla zmiennych AMF_Imp, PHN_Imp, NSC_Imp, LIG_Imp.
+- **Event** — Status siewki:
+  - 0 = zebrana lub eksperyment zakończony
+  - 1 = martwa
+- **Bench** — Numer rzędu, na którym rosła siewka.
+
+#### Zmienne ilościowe:
+- **Time** — Liczba dni w eksperymencie do momentu zbioru, śmierci lub zakończenia eksperymentu.
+- **AMF_Imp** — Procent kolonizacji AMF, imputowany dla analiz.
+- **PHN_Imp** — Zawartość fenoli, imputowana dla analiz.
+- **NSC_Imp** — Procent suchej masy węglowodanów niestrukturalnych, imputowany dla analiz.
+- **LIG_Imp** — Procent suchej masy ligniny, imputowany dla analiz.
+
+#### Zmienne pominięte:
+- **Harvest** — Czas (w tygodniach) zbioru siewki do pomiaru cech (3, 6 lub 9 tygodni). - w naszym przypadku, nie ma to takiego znaczenia, gdyż zebraną siewkę traktujemy jako cenzurowaną
+- **AMF** — Procent kolonizacji przez grzyby mikoryzowe. - Zawiera brak danych dla siewek obumarłych
+- **Phenolics** — Zawartość fenoli, obliczana w nmol ekwiwalentów kwasu galusowego na mg suchego ekstraktu. - Zawiera brak danych dla siewek obumarłych
+- **NSC** — Procent suchej masy węglowodanów niestrukturalnych. - Zawiera brak danych dla siewek obumarłych
+- **Lignin** — Procent suchej masy ligniny. - Zawiera brak danych dla siewek obumarłych
+- **Adult** — Liczba dorosłych drzew używanych do zbierania gleby.
+
+# 2. Eksploracja danych:
+```{r, message=FALSE, warning=FALSE, echo=FALSE}
+library(survival)
+
+# Wczytanie danych
+data <- read.csv("C:/Users/Kamil_Laskowski/Downloads/Tree_Data (2).csv")
+
+# Wybór wymaganych kolumn
+tree_data <- data[, c("Species", "Light", "Microbe", 
+                          "Bench", "Time", "Event", 
+                          "AMF_Imp", "PHN_Imp", "NSC_Imp", "LIG_Imp")]
+
+# Podgląd danych
+summary(tree_data)
+```
+                          
+Z pliku CSV wyfiltrowaliśmy jedynie te zmienne, które chcemy zachować w dalszej analizie.
+
+Możemy zauważyć, że mamy w kolumnach AMF_Imp, PHN_Imp, NSC_Imp, LIG_Imp 257 braków - każdy z braków jest dla tej samej kolumny, więc te 480 obserwacji wyeliminujemy.
+
+```{r, message=FALSE, warning=FALSE, echo=FALSE}
+library(dplyr)
+
+# Usunięcie braków danych
+cleaned_tree_data <- tree_data %>%
+  filter(!is.na(AMF_Imp))
+# Wyświetlenie liczby braków danych
+
+cat("Ilość NA to:", sum(is.na(cleaned_tree_data)), "\n")
+```
+Rozkłady zmiennych:
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+library(ggplot2)
+library(cowplot)
+
+# Histogramy dla zmiennych jakościowych
+p1 <- ggplot(tree_data, aes(x = Species)) +
+  geom_bar(fill = "skyblue") +
+  theme_minimal() +
+  labs(title = "Histogram dla zmiennej 'Species'", x = "Gatunek drzewa", y = "Liczba wystąpień")
+
+p2 <- ggplot(tree_data, aes(x = Light)) +
+  geom_bar(fill = "orange") +
+  theme_minimal() +
+  labs(title = "Histogram dla zmiennej 'Light'", x = "Poziom światła", y = "Liczba wystąpień")
+
+p3 <- ggplot(tree_data, aes(x = Microbe)) +
+  geom_bar(fill = "lightgreen") +
+  theme_minimal() +
+  labs(title = "Histogram dla zmiennej 'Microbe'", x = "Rodzaj mikrobiologicznego filtratu", y = "Liczba wystąpień")
+
+p4 <- ggplot(tree_data, aes(x = as.factor(Bench))) +
+  geom_bar(fill = "purple") +
+  theme_minimal() +
+  labs(title = "Histogram dla zmiennej 'Bench'", x = "Numer ławki", y = "Liczba wystąpień")
+
+p5 <- ggplot(tree_data, aes(x = as.factor(Event))) +
+  geom_bar(fill = "yellow") +
+  theme_minimal() +
+  labs(title = "Histogram dla zmiennej 'Event'", x = "Zdarzenie", y = "Liczba wystąpień")
+
+# Użycie plot_grid do rozmieszczenia wykresów w układzie siatki
+plot_grid(p1, p2, p3, p4, p5, ncol = 2)
+```
+Każda zmienna jakościowa, poza Event oznaczającą wystąpienie "śmierci" sadzonki, jest rozłożona równomiernie, co jest zrozumiałe ze względu na specyfikę badania - badacze celowo wybrali równe ilości różnych gatunków drzew, podzielili na pół cały zbiór pod względem dostępu do światła itd.
+
+Zmienna Event natomiast liczy 626 wartości dla wystąpienia wydarzenia (wartość 1 w kolumnie) i 1774 wartości cezurowane.
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+
+# Liczenie liczby wystąpień wartości 1 i 0 w kolumnie Event
+event_counts <- table(tree_data$Event)
+
+# Wyświetlenie wyników
+event_counts
+```
+
+Histogramy cech ilościowych:
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+# Histogramy dla zmiennych ilościowych
+p6 <- ggplot(tree_data, aes(x = Time)) +
+  geom_histogram(bins = 30, fill = "blue", color = "black") +
+  theme_minimal() +
+  labs(title = "Histogram dla zmiennej 'Time'", x = "Czas (dni)", y = "Częstotliwość")
+
+p7 <- ggplot(tree_data, aes(x = AMF_Imp)) +
+  geom_histogram(bins = 30, fill = "red", color = "black") +
+  theme_minimal() +
+  labs(title = "Histogram dla zmiennej 'AMF_Imp'", x = "Kolonizacja AMF (%)", y = "Częstotliwość")
+
+p8 <- ggplot(tree_data, aes(x = PHN_Imp)) +
+  geom_histogram(bins = 30, fill = "green", color = "black") +
+  theme_minimal() +
+  labs(title = "Histogram dla zmiennej 'PHN_Imp'", x = "Zawartość fenoli", y = "Częstotliwość")
+
+p9 <- ggplot(tree_data, aes(x = NSC_Imp)) +
+  geom_histogram(bins = 30, fill = "yellow", color = "black") +
+  theme_minimal() +
+  labs(title = "Histogram dla zmiennej 'NSC_Imp'", x = "Węglowodany niestrukturalne (%)", y = "Częstotliwość")
+
+p10 <- ggplot(tree_data, aes(x = LIG_Imp)) +
+  geom_histogram(bins = 30, fill = "purple", color = "black") +
+  theme_minimal() +
+  labs(title = "Histogram dla zmiennej 'LIG_Imp'", x = "Lignina (%)", y = "Częstotliwość")
+
+# Użycie plot_grid do rozmieszczenia wykresów w układzie siatki
+plot_grid(p6, p7, p8, p9, p10, ncol = 2)
+
+```
+<b>Time</b>
+Średni czas wynosi 44,26 dni, a 70% danych koncentruje się w przedziale od 21 do 63 dni - co oczywiste, ponieważ najczęściej występujące wartości koncentrują się w okół tygodni 3, 6 i 9, kiedy to zbierano część roślin.
+
+<b>Event</b>
+Zmienna zerojedynkowa, która informuje o statusie siewki. W badaniu 26,35% siewek zostało uznanych za martwe (1), podczas gdy pozostałe 73,65% (0) są jednostkami cezurowanymi.
+
+<b>AMF_Imp</b>
+Przedstawia procent kolonizacji przez AMF. Średnia wartość kolonizacji wynosi 32,48% (z czego zdecydowana większość ma raczej pare procent), a 70% obserwacji koncentruje się w przedziale od 0 do 64,89%. Wysoki procent kolonizacji sugeruje pozytywny wpływ AMF na zdrowie drzew, co może poprawić ich rozwój.
+
+<b>PHN_Imp</b>
+Zmienna, która określa zawartość fenoli. Średnia wartość fenoli w badanej próbie wynosi 0,1657, z lekką asymetrią w rozkładzie wskazującą na obecność wartości ekstremalnych. 
+
+<b>NSC_Imp</b>
+Pokazuje procent suchej masy węglowodanów niestrukturalnych. Średnia wartość wynosi 10,137, a wartości te oscylują w przedziale między 0,44 a 22,61. Zmienność w tej zmiennej może świadczyć o różnych strategiach przechowywania energii przez drzewa.
+
+<b>LIG_Imp</b>
+Zmienna, która mierzy procent suchej masy ligniny. Średnia wynosi 8,812, a 70% wartości zmienia się w przedziale od 1,19 do 19,17. Rozkład wskazuje na zróżnicowanie w składzie ligniny, co jest kluczowe dla oceny struktury i wytrzymałości drzew.
+
+# 3. Estymatory funkcji trwania:
+Użyjemy jedynie estymatora Kaplana-Meiera, który lepiej sprawdza się dla danych z dużą ilością próby.
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE, results=FALSE}
+Surv(cleaned_tree_data$Time, cleaned_tree_data$Event)
+km=survfit(Surv(Time, Event) ~1, conf.type="log", data=cleaned_tree_data)
+```
+## Estymator Kaplana-Meiera z przedziałami ufności typu log dla esytmowanej f. trwania.
+```{r, echo=TRUE, message=FALSE, warning=FALSE}
+summary(km)
+```
+## Krzywa przeżycia dla estymatora Kaplana-Meiera.
+```{r, echo=TRUE, message=FALSE, warning=FALSE}
+plot(km)
+```
+## Interpretacja:
+
+time – czas, w którym występowały zdarzenia, czyli liczba dni do obumarcia sadzonki.
+W przypadku omawianych danych, są to dni od 15 do 63 (końca eksperymentu - 9 tygodnia. 
+
+n.risk – liczba jednostek narażonych w danym momencie -pozostających w próbie. Dla time = 15 (pierwszy moment wystąpienia zdarzenia),
+wartość wynosi 1920 - początkowa ilość sadzonek, po wyeliminowaniu NA z danych;
+
+n.event – to liczba zdarzeń jaka wystąpiła w danym przedziale czasu. Tak też,
+w 63 dniu badania, mamy 314 zdarzeń świadczących o obumarciu sadzonki, 454 przetrwały do końca eksperymentu.
+w tych 50) odeszło z banku;
+survival – wartość estymowanej funkcji trwania, czyli prawdopodobieństwo;
+std.err – odchylenie standardowe estymatora;
+lower 95% CI – dolna granica przedziału ufności;
+upper 95% CI – górna granica przedziału ufności.
+<b>Interpretacja wartości estymatora</b> – W przypadku, w którym dana sadzonka "dotrwa"
+do 63 dnia badania, prawdopodobieństwo przeżycia wynosci 50.6%. W dniu 59 jest to jeszcze 85.6%, co oznacza skokowy wzrost "śmierci" sadzonek w końcowej fazie eksperymentu.
+
+
+## Estymator Kaplana-Meiera dla poszczególnych zmiennych:
+
+### Species:
+```{r, echo=TRUE, message=FALSE, warning=FALSE}
+km_species=survfit(Surv(Time, Event) ~Species, conf.type="log", data=cleaned_tree_data)
+summary(km_species)
+plot(km_species, col=c("red","green", "blue"))
+legend(50,0.4,c("Acne","Acru", "Acsa"),lty=1, col=c("red","green", "blue"),bty="n",cex=0.8)
+```
+
+Interpretacja: Estymator wyznaczony dla zmiennej Species, pozwala porównać przypadki z podziałem na grupy według gatunku sadzonki.
+Najmniejszą szansą przeżycia charakteryzują się sadzonki gatunku Acru, Acsa zaś największą. Przykładowe prawdopodobieństwo przetrwania do 40 dnia eksperymentu dla Acne wynosi 89.6%, dla Acru 86.7, a dla Acsa 93.5%. Różnice pomiędzy gatunkami obserwujemy od początku eksperymentu - okolic 15 dnia, do samego końca trwania eksperymentu i są one mniej więcej takie same przez cały okres trwania eksperymentu.
+
+#### Testy istotności statystycznej zmiennej;
+```{r, echo=TRUE, message=FALSE, warning=FALSE}
+options(repos = c(CRAN = "https://cloud.r-project.org/"))
+install.packages("survMisc")
+library(survMisc) # zbiór testów dla różnych wag
+
+# Test log-rank i test Peto-Peto
+test=survdiff(Surv(Time,Event)~Species, data=cleaned_tree_data, rho=1) # test peto-peto
+test
+test=survdiff(Surv(Time,Event)~Species, rho=0, data=cleaned_tree_data) # test log-rank
+test
+
+# Test Fleminga-Harringtona
+test_species=survfit(Surv(Time,Event)~Species, data=cleaned_tree_data)
+t2=ten(test_species)
+comp(t2,p=c(0,1,1,0.5,0.5),q=c(1,0,1,0.5,2)) # różne wagi w testach Fleminga-Harringtona
+b=attr(t2,"lrt")
+c=attr(t2,"tft")
+cbind(b$W,b$pChisq,c$tft$pNorm)
+```
+Interpretacja: 
+Wyniki testu log-rank wskazują, czy różnice w krzywych przeżycia dla trzech gatunków są istotne statystycznie. Jeżeli p-wartość w wyniku testu jest niższa od poziomu istotności (np. 0,05), możemy stwierdzić, że różnice w przeżywalności między gatunkami są statystycznie istotne.
+Test Peto-Peto działa podobnie jak test log-rank, ale jest bardziej odporny na duże różnice w liczbie obserwacji na początku badania. Prawidłowa interpretacja jest taka sama jak w przypadku testu log-rank — niska p-wartość sugeruje, że różnice są istotne.
+
+Wszystkie przeprowadzone testy (log-rank, Peto-Peto i Fleminga-Harringtona) potwierdzają istotność różnic w przeżywalności pomiędzy gatunkami drzew, co wskazuje, że zmienna Species istotnie wpływa na czas trwania życia sadzonek w trakcie eksperymentu. Na przykładzie wyników dla Acsa, które wykazywały najwyższe prawdopodobieństwo przeżycia, możemy wnioskować o większej tolerancji na niekorzystne warunki w porównaniu do Acru.
+
+### Light:
+```{r, echo=TRUE, message=FALSE, warning=FALSE}
+km_light=survfit(Surv(Time, Event) ~Light, conf.type="log", data=cleaned_tree_data)
+summary(km_light)
+plot(km_light, col=c("red","green"))
+legend(50,0.4,c("High","Low"),lty=1, col=c("red","green"),bty="n",cex=0.8)
+```
+Interpretacja:
+
+Estymator wyznaczony dla zmiennej Light, pozwala porównać przypadki z podziałem na grupy według poziomu światła. Najmniejszą szansą przeżycia charakteryzują się siewki rosnące w warunkach Low(2% pełnego światła słonecznego) natomiast siewki charakteryzujące się największym prawdopodobieństwem przetrwania rosną w warunkach High(30% pełnego światła słonecznego).Przykładowe prawdopodobieństwo przetrwania do 40 dnia eksperymentu dla warunków Low wynosi 86.5%, a dla High 93.3%. Różnice pomiędzy grupami obserwujemy od początku eksperymentu - okolice 20 dnia i są one widoczne aż do końca eksperymentu.
+
+
+
+#### Testy istotności statystycznej zmiennej;
+```{r, echo=TRUE, message=FALSE, warning=FALSE}
+
+# Test log-rank i test Peto-Peto
+test=survdiff(Surv(Time,Event)~Light, data=cleaned_tree_data, rho=1) # test Peto i Peto
+test 
+test=survdiff(Surv(Time,Event)~Light, rho=0, data=cleaned_tree_data) # test log-rank
+test 
+
+# # Test Fleminga-Harringtona
+test_light=survfit(Surv(Time,Event)~Light, data=cleaned_tree_data, conf.type="none",type="fleming-harrington")
+t2=ten(test_light)
+comp(t2,p=c(0,1,1,0.5,0.5),q=c(1,0,1,0.5,2)) 
+b=attr(t2,"lrt")
+c=attr(t2,"sup")
+cbind(b$W,b$pChisq,c$pSupBr)
+```
+Interpretacja: 
+
+Wyniki testów log-rank i Peto-Peto wskazały na istotne statystycznie różnice w przeżywalności między grupami (p < 0.05).
+Wyższy poziom światła poprawiał przeżywalność, co sugeruje, że dostępność światła jest kluczowym czynnikiem wpływającym na tolerancję na cień i ogólną przeżywalność siewek.
+Analiza wskazuje, że wyższy poziom światła istotnie zwiększa przeżywalność (p < 0.05). Dostępność światła odgrywa kluczową rolę w tolerancji na cień i przeżywalności siewek.
+
+
+### Microbe:
+```{r, echo=TRUE, message=FALSE, warning=FALSE}
+# Krzywa przeżycia dla Microbe
+km_microbe=survfit(Surv(Time, Event) ~Microbe, conf.type="log", data=cleaned_tree_data)
+summary(km_microbe)
+plot(km_microbe, col=c("red","green", "orange", "blue"))
+legend(50,0.4,c("Control","Large", "Combined", "Small"),lty=1, col=c("green","orange", "red", "blue"),bty="n",cex=0.8)
+```
+Interpretacja: 
+
+Estymator wyznaczony dla zmiennej Microbe, pozwala porównać przypadki z podziałem na grupy według rodzaju mikrobiologicznego filtratu. Najmniejszą szansą przeżycia charakteryzują się siewki rosnące w warunkach Small, Control zaś charakteryzuje się największym prawdopodobieństwem przetrwania. Przykładowe prawdopodobieństwo przetrwania do 40 dnia eksperymentu dla warunków Small wynosi 84.3%, dla Combined 87.5%, dla Large 90.9%, a dla Control 93.3%. Różnice pomiędzy grupami obserwujemy od początku eksperymentu - okolic 20 dnia, do samego końca trwania eksperymentu i są one bardziej widoczne w późniejszych dniach eksperymentu.
+
+#### Testy istotności statystycznej zmiennej;
+```{r, echo=TRUE, message=FALSE, warning=FALSE}
+# Test log-rank i test Peto-Peto
+test = survdiff(Surv(Time, Event) ~ Microbe, rho = 1, data = cleaned_tree_data) # Test Peto-Peto
+test
+test = survdiff(Surv(Time, Event) ~ Microbe, rho = 0, data = cleaned_tree_data) # Test log-rank
+test
+
+# Test Fleminga-Harringtona
+test_microbe = survfit(Surv(Time, Event) ~ Microbe, data = cleaned_tree_data, conf.type = "none", type = "fleming-harrington")
+t2 = ten(test_microbe)
+comp(t2, p = c(0, 1, 1, 0.5, 0.5), q = c(1, 0, 1, 0.5, 2)) # Różne wagi Fleminga-Harringtona
+b = attr(t2, "lrt")
+c = attr(t2, "tft")
+cbind(b$W, b$pChisq, c$tft$pNorm)
+```
+Interpretacja: 
+Wyniki testów log-rank i Peto-Peto wskazują, że mikroorganizmy mają istotny wpływ na przeżywalność (p < 0.05). Obecność dużych i złożonych mikroorganizmów najbardziej zwiększa szanse przeżycia.
+
+### Bench:
+```{r, echo=TRUE, message=FALSE, warning=FALSE}
+# Krzywa przeżycia dla Bench
+km_bench = survfit(Surv(Time, Event) ~ Bench, conf.type = "log", data = cleaned_tree_data)
+summary(km_bench)
+plot(km_bench, col = c("red", "green", "orange", "blue", "black", "brown"))
+legend(50, 0.4, c("1", "2", "3", "4", "5", "6"), lty = 1, 
+       col = c("red", "green", "orange", "blue", "black", "brown"), bty = "n", cex = 0.8)
+```
+Interpretacja:
+
+Estymator wyznaczony dla zmiennej Bench, pozwala porównać przypadki z podziałem na grupy według stanowiska (Bench). Najmniejszą szansą przeżycia charakteryzują się siewki ze stanowisk 2 i 3, zaś stanowisko 1 charakteryzuje się największym prawdopodobieństwem przetrwania. Przykładowe prawdopodobieństwo przetrwania do 40 dnia eksperymentu wynosi dla stanowiska 1: 88.3%, dla stanowiska 2: 86.2%, dla stanowiska 3: 85.6%, dla stanowiska 4: 90.4%, dla stanowiska 5: 92.0%, a dla stanowiska 6: 91.8%. Różnice pomiędzy grupami są widoczne od początku eksperymentu i utrzymują się na podobnym poziomie aż do końca trwania eksperymentu, przy czym stanowiska 2 i 3 wykazują wyraźnie niższe prawdopodobieństwo przetrwania w porównaniu z innymi stanowiskami.
+
+Testy istotności wykazują, że lokalizacja wpływa na przeżywalność (p < 0.05). Różnice te wynikają
+jednak z różnych poziomów naświetlenia ławek (3 ławki w ekspozycji na większą ilość światła, 3 na mniejszą). Z tego względu - z punktu widzenia merytorycznego – zmienna ta zostaje pominięta w dalszych rozważaniach.
+
+```{r, echo=TRUE, message=FALSE, warning=FALSE}
+# Test log-rank i test Peto-Peto
+test = survdiff(Surv(Time, Event) ~ Bench, rho = 1, data = cleaned_tree_data) # Test Peto-Peto
+test
+test = survdiff(Surv(Time, Event) ~ Bench, rho = 0, data = cleaned_tree_data) # Test log-rank
+test
+
+# Test Fleminga-Harringtona
+test_bench = survfit(Surv(Time, Event) ~ Bench, data = cleaned_tree_data, conf.type = "none", type = "fleming-harrington")
+t2 = ten(test_bench)
+comp(t2, p = c(0, 1, 1, 0.5, 0.5), q = c(1, 0, 1, 0.5, 2)) # Różne wagi Fleminga-Harringtona
+b = attr(t2, "lrt")
+c = attr(t2, "tft")
+cbind(b$W, b$pChisq, c$tft$pNorm)
+```
+Testy istotności wykazują, że lokalizacja wpływa na przeżywalność (p < 0.05). Różnice te mogą wynikać z warunków środowiskowych specyficznych dla poszczególnych lokalizacji.
+
+
+### Zmienne ilościowe:
+
+#### Podział na kwartyle i liczbności poszczególnych grup.
+Zmienne podzielono na kwartyle.
+```{r, echo=TRUE, message=FALSE, warning=FALSE, results=FALSE}
+
+# Dodawanie kolumn z kwartylami dla każdej zmiennej
+cleaned_tree_data$AMF_Imp_quartiles <- cut(
+  cleaned_tree_data$AMF_Imp,
+  breaks = quantile(cleaned_tree_data$AMF_Imp, probs = seq(0, 1, 0.25), na.rm = TRUE),
+  include.lowest = TRUE,
+  labels = c("Q1", "Q2", "Q3", "Q4")
+)
+
+cleaned_tree_data$PHN_Imp_quartiles <- cut(
+  cleaned_tree_data$PHN_Imp,
+  breaks = quantile(cleaned_tree_data$PHN_Imp, probs = seq(0, 1, 0.25), na.rm = TRUE),
+  include.lowest = TRUE,
+  labels = c("Q1", "Q2", "Q3", "Q4")
+)
+
+cleaned_tree_data$NSC_Imp_quartiles <- cut(
+  cleaned_tree_data$NSC_Imp,
+  breaks = quantile(cleaned_tree_data$NSC_Imp, probs = seq(0, 1, 0.25), na.rm = TRUE),
+  include.lowest = TRUE,
+  labels = c("Q1", "Q2", "Q3", "Q4")
+)
+
+cleaned_tree_data$LIG_Imp_quartiles <- cut(
+  cleaned_tree_data$LIG_Imp,
+  breaks = quantile(cleaned_tree_data$LIG_Imp, probs = seq(0, 1, 0.25), na.rm = TRUE),
+  include.lowest = TRUE,
+  labels = c("Q1", "Q2", "Q3", "Q4")
+)
+```
+
+I sprawdzono liczebność każdej z ćwiartek pod kątem występowania 0 i 1 zmiennej Event:
+
+```{r, echo=TRUE, message=FALSE, warning=FALSE, results=FALSE}
+
+# Lista zmiennych kwartylowych
+quartile_vars <- c("AMF_Imp_quartiles", "PHN_Imp_quartiles", "NSC_Imp_quartiles", "LIG_Imp_quartiles")
+
+# Iteracja przez zmienne kwartylowe
+for (var in quartile_vars) {
+  cat("\nAnaliza dla zmiennej:", var, "\n")
+  
+  # Tabela zliczeń dla każdej ćwiartki i wartości zmiennej Event
+  counts <- table(cleaned_tree_data[[var]], cleaned_tree_data$Event)
+  
+  # Wyświetlenie tabeli
+  print(counts)
+}
+```
+Wnioskujemy, że każda z grup ma na tyle liczną grupę reprezentantów 0 i 1, że nie ma sensu łączyć poszczególnych ćwiartek.
+```{r, echo=TRUE, message=FALSE, warning=FALSE}
+# Lista zmiennych ilościowych i ich zakresów
+vars <- list(
+  AMF_Imp = cleaned_tree_data$AMF_Imp_quartiles_ranges,
+  PHN_Imp = cleaned_tree_data$PHN_Imp_quartiles_ranges,
+  NSC_Imp = cleaned_tree_data$NSC_Imp_quartiles_ranges,
+  LIG_Imp = cleaned_tree_data$LIG_Imp_quartiles_ranges
+)
+names(cleaned_tree_data)  # Wyświetlenie nazw kolumn
+
+# Pętla dla każdej zmiennej
+for (var in names(vars)) {
+  var_quartiles <- paste0(var, "_quartiles")
+  var_ranges <- vars[[var]]
+  
+  cat("\nAnaliza dla zmiennej:", var, "\n")
+  
+  # Krzywa przeżycia
+  km_var <- survfit(Surv(Time, Event) ~ cleaned_tree_data[[var_quartiles]], conf.type = "log", data = cleaned_tree_data)
+  summary(km_var)
+  
+  # Wykres krzywej przeżycia z tytułem i opisem
+  plot(km_var, col = c("red", "green", "orange", "blue"), main = paste("Krzywa przeżycia dla zmiennej", var),
+       xlab = "Czas", ylab = "Prawdopodobieństwo przeżycia")
+  legend(
+    50, 0.4, 
+    legend = paste0("Q", 1:4, ": ", var_ranges),
+    lty = 1, col = c("red", "green", "orange", "blue"), bty = "n", cex = 0.8
+  )
+  
+  # Test log-rank i test Peto-Peto
+  test_logrank <- survdiff(Surv(Time, Event) ~ cleaned_tree_data[[var_quartiles]], rho = 0, data = cleaned_tree_data) # Log-rank
+  cat("\nWynik testu log-rank dla", var, ":\n")
+  print(test_logrank)
+  
+  test_peto <- survdiff(Surv(Time, Event) ~ cleaned_tree_data[[var_quartiles]], rho = 1, data = cleaned_tree_data) # Peto-Peto
+  cat("\nWynik testu Peto-Peto dla", var, ":\n")
+  print(test_peto)
+  
+  # Test Fleminga-Harringtona
+  test_var <- survfit(Surv(Time, Event) ~ cleaned_tree_data[[var_quartiles]], data = cleaned_tree_data, conf.type = "none", type = "fleming-harrington")
+  t2 <- ten(test_var)
+  comp(t2, p = c(0, 1, 1, 0.5, 0.5), q = c(1, 0, 1, 0.5, 2)) # Różne wagi Fleminga-Harringtona
+  
+  b <- attr(t2, "lrt")
+  c <- attr(t2, "tft")
+  
+  cat("\nWynik testu Fleminga-Harringtona dla", var, ":\n")
+  print(cbind(b$W, b$pChisq, c$tft$pNorm))
+}
+```
+
+Poza PHN_Imp i AMF_Imp wszystkie zmienne sa istotne statystycznie. - wiec wyeliminujemy te zmienna z modelu coxa
+
+Wyniki przeprowadzonych testów wskazują, że zmienne PHN_Imp oraz AMF_Imp nie wykazują istotności statystycznej w analizie przeżywalności (p > 0.05). Oznacza to, że te zmienne nie mają istotnego wpływu na przewidywanie przeżywalności w naszym modelu. Dlatego zostaną one wykluczone z modelu Coxa, aby poprawić jego przejrzystość oraz zminimalizować potencjalny wpływ zmiennych niezwiązanych z przeżywalnością na jakość modelu.
+Eliminacja zmiennych nieistotnych statystycznie jest standardową praktyką w analizach tego typu. Pozwala to skoncentrować się na zmiennych, które realnie wpływają na wynik (przeżywalność), co prowadzi do bardziej wiarygodnych i interpretowalnych wyników modelu.
+
+W ten sposób uproszczony model hazardu Coxa będzie oparty jedynie na zmiennych istotnych statystycznie, co zapewni bardziej precyzyjne oszacowania współczynników hazardu oraz lepszą interpretację wyników. W związku z tym do dalszych analiz w modelu Coxa uwzględnimy zmienne: species, light, microbe, NSC_imp_quartiles oraz LIG-Imp_quartiles. Zmniejszenie liczby zmiennych w modelu poprawi również efektywność obliczeń oraz pozwoli uniknąć problemu współliniowości (multikolinearności). W dalszej części analiz przeprowadzimy diagnostykę dla uproszczonego modelu oraz ocenimy jego dopasowanie i przydatność w przewidywaniu przeżywalnośc
+
+# 4. Model hazardu Coxa
+```{r, echo=TRUE, message=FALSE, warning=FALSE}
+# Lista zmiennych ilościowych i ich zakresów
+Cox=coxph(Surv(Time,Event)~Species+Light+Microbe+factor(NSC_Imp_quartiles)+factor(LIG_Imp_quartiles), data=cleaned_tree_data) # factor bo mamy grupy pogrupowane
+summary(Cox)
+```
+
+Interpretacja: 
+
+Model proporcjonalnych hazardów Coxa (Cox proportional hazards model) to popularna metoda analizy przeżycia, która umożliwia oszacowanie wpływu zmiennych niezależnych (tzw. predyktorów) na ryzyko wystąpienia określonego zdarzenia. Model zakłada, że stosunek hazardów dla różnych grup jest stały w czasie (proporcjonalność hazardów), co pozwala na porównanie grup przy uwzględnieniu wpływu wielu zmiennych jednocześnie.
+
+Ropoczynamy analizę od (3) testów globalnych. p <0,05 co wskazuje na istotnosć statystyczną modelu.
+
+Testy istotności globalnej:
+
+  Likelihood ratio test: 37.49 na 12 stopniach swobody, p = 2e-04
+  Wald test: 37.03 na 12 stopniach swobody, p = 2e-04
+  Score (logrank) test: 37.25 na 12 stopniach swobody, p = 2e-04
+
+Concordance (Koniordancja): 0.616 (se = 0.015)
+
+Wartość koniordancji wynosząca 0.616 wskazuje na umiarkowaną zdolność modelu do przewidywania kolejności zdarzeń (martwych drzew). Wartość 0.5 oznacza model losowy, a 1.0 idealne dopasowanie.
+
+Interpretacja zmiennych
+
+  Species (Gatunek drzewa)
+        SpeciesAcru:
+            Współczynnik (coef): 0.14926
+            Hazard Ratio (exp(coef)): 1.16098
+            Interpretacja: Drzewa gatunku Acru mają około 16% wyższe ryzyko śmierci w porównaniu do referencyjnego gatunku Acne, ale różnica ta nie jest statystycznie istotna (p = 0.17068).
+        SpeciesAcsa:
+            Współczynnik (coef): -0.12265
+            Hazard Ratio (exp(coef)): 0.88457
+            Interpretacja: Drzewa gatunku Acsa mają około 11% niższe ryzyko śmierci w porównaniu do referencyjnego gatunku Acne, jednak różnica nie jest statystycznie istotna (p = 0.28521).
+
+  Light (Poziom światła)
+        LightLow:
+            Współczynnik (coef): 0.07225
+            Hazard Ratio (exp(coef)): 1.07492
+            Interpretacja: Drzewa eksponowane na niski poziom światła mają około 7,5% wyższe ryzyko śmierci w porównaniu do drzew eksponowanych na wysoki poziom światła, ale różnica nie jest statystycznie istotna (p = 0.53445).
+
+  Microbe (Rodzaj mikrobu)
+        MicrobeControl:
+            Współczynnik (coef): -0.22993
+            Hazard Ratio (exp(coef)): 0.79459
+            Interpretacja: Drzewa traktowane kontrolnym mikrobu mają około 20,5% niższe ryzyko śmierci w porównaniu do grupy referencyjnej, zbliżając się do istotności statystycznej (p = 0.07074).
+        MicrobeLarge:
+            Współczynnik (coef): -0.22795
+            Hazard Ratio (exp(coef)): 0.79617
+            Interpretacja: Drzewa traktowane dużym mikrobem mają około 20,4% niższe ryzyko śmierci w porównaniu do grupy referencyjnej, zbliżając się do istotności statystycznej (p = 0.07864).
+        MicrobeSmall:
+            Współczynnik (coef): -0.02891
+            Hazard Ratio (exp(coef)): 0.97151
+            Interpretacja: Drzewa traktowane małym mikrobem mają około 2,85% niższe ryzyko śmierci w porównaniu do grupy referencyjnej, ale różnica jest nieistotna (p = 0.81849).
+
+  factor(NSC_Imp_quartiles) (Kwartyle procentu suchej masy węglowodanów niestrukturalnych)
+        Q2:
+            Współczynnik (coef): -0.21885
+            Hazard Ratio (exp(coef)): 0.80344
+            Interpretacja: Drzewa w drugim kwartylu NSC_Imp mają około 19,7% niższe ryzyko śmierci w porównaniu do pierwszego kwartylu, zbliżając się do istotności statystycznej (p = 0.08683).
+        Q3:
+            Współczynnik (coef): -0.44806
+            Hazard Ratio (exp(coef)): 0.63886
+            Interpretacja: Drzewa w trzecim kwartylu NSC_Imp mają około 36,1% niższe ryzyko śmierci w porównaniu do pierwszego kwartylu, co jest statystycznie istotne (p = 0.00419).
+        Q4:
+            Współczynnik (coef): -0.38330
+            Hazard Ratio (exp(coef)): 0.68161
+            Interpretacja: Drzewa w czwartym kwartylu NSC_Imp mają około 31,8% niższe ryzyko śmierci w porównaniu do pierwszego kwartylu, co jest statystycznie istotne (p = 0.02383).
+
+  factor(LIG_Imp_quartiles) (Kwartyle procentu suchej masy ligniny)
+        Q2:
+            Współczynnik (coef): 0.37411
+            Hazard Ratio (exp(coef)): 1.45370
+            Interpretacja: Drzewa w drugim kwartylu LIG_Imp mają około 45,4% wyższe ryzyko śmierci w porównaniu do pierwszego kwartylu, co jest statystycznie istotne (p = 0.00463).
+        Q3:
+            Współczynnik (coef): 0.24215
+            Hazard Ratio (exp(coef)): 1.27398
+            Interpretacja: Drzewa w trzecim kwartylu LIG_Imp mają około 27,4% wyższe ryzyko śmierci w porównaniu do pierwszego kwartylu, zbliżając się do istotności statystycznej (p = 0.07615).
+        Q4:
+            Współczynnik (coef): 0.44672
+            Hazard Ratio (exp(coef)): 1.56317
+            Interpretacja: Drzewa w czwartym kwartylu LIG_Imp mają około 56,3% wyższe ryzyko śmierci w porównaniu do pierwszego kwartylu, co jest statystycznie istotne (p = 0.00195).
+
+
+Podsumowanie:
+
+Kwartyle procentu suchej masy węglowodanów niestrukturalnych (NSC_Imp_quartiles):
+
+Q3 i Q4: Statystycznie istotnie obniżają ryzyko śmierci drzew (p < 0.05). Drzewa w wyższych kwartylach NSC_Imp (Q3 i Q4) mają znacząco niższe ryzyko śmierci, co sugeruje, że wyższy poziom węglowodanów niestrukturalnych jest korzystny dla przeżywalności drzew.
+Q2: Pokazuje marginalnie istotny wpływ na obniżenie ryzyka (p ≈ 0.09), co sugeruje trend w kierunku obniżenia ryzyka, ale nie jest to wystarczająco silne, aby uznać to za istotne statystycznie.
+
+Kwartyle procentu suchej masy ligniny (LIG_Imp_quartiles):
+
+Q2, Q4: Statystycznie istotnie zwiększają ryzyko śmierci drzew (p < 0.01). Drzewa w wyższych kwartylach LIG_Imp (Q2 i Q4) mają znacząco wyższe ryzyko śmierci, co sugeruje, że wyższy poziom ligniny może być związany z gorszą przeżywalnością drzew.
+Q3: Pokazuje marginalnie istotny wpływ na zwiększenie ryzyka (p ≈ 0.08), co wskazuje na trend w kierunku wyższego ryzyka, ale nie jest to wystarczająco silne, aby uznać to za istotne statystycznie.
+
+Węglowodany niestrukturalne (NSC): Wyższy poziom NSC jest korzystny dla przeżywalności drzew.
+Lignina (LIG): Wyższy poziom ligniny jest związany z wyższym ryzykiem śmierci drzew.
+
+## Badanie współliniowości dla modelu Coxa
+```{r, echo=TRUE, message=FALSE, warning=FALSE}
+# Współliniowość modelu VIF
+install.packages("car")
+library(car)
+vif(Cox)
+```
+Interpretacja: 
+
+Wartości VIF pomiędzy 1, a 5 sugerują umiarkowany akceptowalny wpływ każdej zmiennej na model. 
+
+Wartości współczynnika inflacji wariancji (VIF) są wykorzystywane do oceny problemu współliniowości pomiędzy zmiennymi w modelu. 
+
+Wartości VIF między 1 a 5 sugerują umiarkowany, ale akceptowalny wpływ zmiennych na model. Oznacza to, że zmienne w modelu nie są silnie skorelowane, co pozwala na zachowanie stabilności modelu i wiarygodności oszacowań.
+
+Podsumowując, wartości VIF pomiędzy 1 a 5 potwierdzają, że zmienne w modelu Coxa nie mają nadmiernej współliniowości i mogą być interpretowane w sposób rzetelny, co sprawia, że model jest adekwatny do dalszej analizy.
+
+## Wybór najlepszego modelu przy pomocy procedury krokowej  i selekcja zmiennych: 
+```{r, echo=TRUE, message=FALSE, warning=FALSE}
+#Metoda krokowa AIC wyboru najlepszego modelu
+library(MASS)
+stepAIC(Cox,direction="backward") 
+```
+
+Interpretacja:
+
+Dla:  Surv(Time, Event) ~ Species + Light + Microbe + factor(NSC_Imp_quartiles) + factor(LIG_Imp_quartiles)
+
+AIC początkowy: 6756.64
+
+Kryterium AIC-Im niższa wartość AIC, tym lepsze dopasowanie modelu przy uwzględnieniu liczby zmiennych.
+
+
+Krok 1. Najniższy AIC: Usunięto zmienną Light (AIC = 6755.0)
+Krok 2. Najniższy AIC: Usunięto zmienną Microbe (AIC = 6754.7)
+Krok 3. Finalny AIC: 6754.67 Nie usunięto żadnej zmiennej, kończąc proces selekcji.
+
+Finalny model: Surv(Time, Event) ~ Species + factor(NSC_Imp_quartiles) + factor(LIG_Imp_quartiles)
+
+## Uproszczony model hazardu Coxa
+```{r, echo=TRUE, message=FALSE, warning=FALSE}
+# Lista zmiennych ilościowych i ich zakresów
+Cox2=coxph(formula = Surv(Time, Event) ~ Species + factor(NSC_Imp_quartiles) + 
+    factor(LIG_Imp_quartiles), data = cleaned_tree_data)
+summary(Cox2)
+```
+
+Interpretacja zmiennych:
+
+Species (Gatunek drzewa):
+      SpeciesAcru:
+            coef = 0.1404: Dodatni współczynnik sugeruje, że gatunek Acru ma wyższe ryzyko śmierci w porównaniu do referencyjnego gatunku Acne.
+            exp(coef) = 1.1507: Hazard Ratio (HR) ≈ 1.16 oznacza około 16% wyższe ryzyko śmierci dla gatunku Acru w porównaniu do Acne.
+            p = 0.19597: Różnica nie jest statystycznie istotna (p > 0.05).
+        SpeciesAcsa:
+            coef = -0.1217: Ujemny współczynnik sugeruje, że gatunek Acsa ma niższe ryzyko śmierci w porównaniu do Acne.
+            exp(coef) = 0.8854: HR ≈ 0.89 oznacza około 11% niższe ryzyko śmierci dla gatunku Acsa w porównaniu do Acne.
+            p = 0.28575: Różnica nie jest statystycznie istotna (p > 0.05).
+
+
+factor(NSC_Imp_quartiles) (Kwartyle procentu suchej masy węglowodanów niestrukturalnych):
+        Q2:
+            coef = -0.2367
+            exp(coef) = 0.7892: HR ≈ 0.79 oznacza około 21% niższe ryzyko śmierci dla drzew w drugim kwartylu NSC_Imp w porównaniu do pierwszego kwartylu.
+            p = 0.05260: Marginalnie istotny wpływ (blisko progu 0.05).
+        Q3:
+            coef = -0.4892
+            exp(coef) = 0.6131: HR ≈ 0.61 oznacza około 39% niższe ryzyko śmierci dla drzew w trzecim kwartylu NSC_Imp.
+            p = 0.000344: Bardzo istotny wpływ (p < 0.001).
+        Q4:
+            coef = -0.4442
+            exp(coef) = 0.6413: HR ≈ 0.64 oznacza około 36% niższe ryzyko śmierci dla drzew w czwartym kwartylu NSC_Imp.
+            p = 0.000793: Bardzo istotny wpływ (p < 0.001).
+
+
+factor(LIG_Imp_quartiles) (Kwartyle procentu suchej masy ligniny):
+        Q2:
+            coef = 0.4018
+            exp(coef) = 1.4945: HR ≈ 1.49 oznacza około 49% wyższe ryzyko śmierci dla drzew w drugim kwartylu LIG_Imp w porównaniu do pierwszego kwartylu.
+            p = 0.002075: Bardzo istotny wpływ (p < 0.01).
+        Q3:
+            coef = 0.2340
+            exp(coef) = 1.2637: HR ≈ 1.26 oznacza około 27% wyższe ryzyko śmierci dla drzew w trzecim kwartylu LIG_Imp.
+            p = 0.081341: Marginalnie istotny wpływ (p < 0.1).
+        Q4:
+            coef = 0.4827
+            exp(coef) = 1.6204: HR ≈ 1.62 oznacza około 62% wyższe ryzyko śmierci dla drzew w czwartym kwartylu LIG_Imp.
+            p = 0.000651: Bardzo istotny wpływ (p < 0.001).
+            
+            
+Istotne Zmienne:
+
+Kwartyle NSC_Imp (Q3, Q4):
+        Obniżają ryzyko śmierci drzew o około 36-39% w porównaniu do pierwszego kwartylu.
+        Interpretacja biologiczna: Wyższy poziom węglowodanów niestrukturalnych (NSC) jest korzystny dla przeżywalności drzew, prawdopodobnie związany z lepszą rezerwą energetyczną.
+
+Kwartyle LIG_Imp (Q2, Q4):
+        Zwiększają ryzyko śmierci drzew o około 27-62% w porównaniu do pierwszego kwartylu.
+        Interpretacja biologiczna: Wyższy poziom ligniny (LIG) może być związany z większym stresem fizjologicznym lub innymi negatywnymi czynnikami wpływającymi na przeżywalność drzew.
+        
+
+Ocena dopasowania modelu:
+
+Likelihood ratio test = 31.46 na 8 stopniach swobody, p = 0.0001162
+Interpretacja: Model jest statystycznie istotny, co oznacza, że zmienne uwzględnione w modelu mają istotny wpływ na przeżywalność drzew.
+
+Concordance (Koniordancja) = 0.616 (se = 0.015)
+Interpretacja: Wskaźnik koniordancji na poziomie 0.616 wskazuje na umiarkowaną zdolność modelu do przewidywania kolejności zdarzeń (śmierci drzew). Wartość 0.5 oznacza model losowy, a 1.0 idealne dopasowanie.
+
+
+## Test istotności interakcji zmiennych objaśniających z funkcją czasu:
+```{r, echo=TRUE, message=FALSE, warning=FALSE}
+# Sprawdzanie proporcjonalności hazardów
+Prop=cox.zph(Cox,transform="identity") 
+print(Prop)
+```
+
+Sprawdzono założenia proporcjonalności hazardów (PH) w modelu Coxa proporcjonalnych hazardów. Założenie PH jest kluczowe dla poprawności modelu Coxa, ponieważ zakłada, że stosunek hazardów (ryzyk śmierci) między dowolnymi dwiema jednostkami jest stały w czasie.
+
+Test cox.zph wykorzystuje reszty Schoenfelda do oceny, czy istnieje zależność między czasem a hazardem dla każdej zmiennej objaśniającej. Wynik testu zawiera statystykę chi-kwadrat, liczbę stopni swobody (df) oraz wartość p dla każdej zmiennej oraz test globalny dla całego modelu.
+
+WNIOSEK:
+
+Jedynie Procent suchej masy ligniny (LIG_Imp_quartiles) spełnia założenie proporcjonalności hazardów, gdyż p>0,05
+
+Dla pozostałych zmiennych p<0,05: Istnieją dowody na naruszenie założenia PH dla zmiennej 
+
+
+Test GLOBAL
+
+Chi-kwadrat (chisq): 72.930
+Stopnie swobody (df): 12
+Wartość p: 9.0e-11
+
+Interpretacja:
+
+p < 0.05: Istnieją dowody na naruszenie założenia PH w całym modelu.
+Wniosek: Łącznie, model Coxa nie spełnia założenia proporcjonalności hazardów. Nawet jeśli niektóre zmienne spełniają to założenie, obecność innych naruszeń wpływa na cały model.
+
+
+Następnie dokonano graficznej analizy założenia proporcjonalności.W pływ na hazard w sposób zmienny w czasie.
+
+```{r, echo=TRUE, message=FALSE, warning=FALSE}
+schoenfeld <- cox.zph(Cox)
+plot(schoenfeld)
+```
+
+# Wnioski:
+<b>Nie zostały spełnione założenia o proporcjonalności hazardu.</b>
+Wydaje się, że powodem może być ogromna ilość zdarzeń (Event=1) dla 63 dnia trwania eksperymentu.
+Poniżej zaprezentowano wykres prezentujący tę dysproporcję:
+
+
+```{r, echo=TRUE, message=FALSE, warning=FALSE}
+# Tworzenie wykresu
+# Zliczenie wystąpień Event = 1 dla każdej wartości Time
+event_count <- tree_data %>%
+  filter(Event == 1) %>%       # Filtrowanie, aby uwzględnić tylko Event = 1
+  group_by(Time) %>%          # Grupowanie według Time
+  summarise(Count = n())      # Zliczanie liczby wystąpień
+
+# Podgląd danych zliczonych
+print(event_count)
+# Tworzenie wykresu
+ggplot(data = event_count, aes(x = Time, y = Count)) +
+  geom_bar(stat = "identity", fill = "blue") +  # Słupki
+  labs(title = "Liczba Event (wartość 1) w czasie",
+       x = "Czas (Time)",
+       y = "Liczba Event (1)") +
+  theme_minimal()  # Użycie minimalistycznego stylu
+```
+
+Aby udowodnić czy ta hipoteza jest prawdą (o tym, że ilość zdarzeń w 63 dniu eksperymentu) jest istotna statystycznie (a więc zniekształca nasz wynik) zbudujemy model logitowy.
+Gdzie zbadamy występowanie zdarzewń w dniu 63 dniu eksperymentu kontra pozostałe dni.
+
+## Model Logit:
+```{r, echo=TRUE, message=FALSE, warning=FALSE}
+# Dodanie nowej zmiennej do ramki cleaned_tree_data i filtrowanie dla Event == 1 i dnia 63
+logit_tree_data <- cleaned_tree_data %>%
+  mutate(New_Variable = ifelse(Time == 63, 1, 0)) %>%
+  filter(Event == 1)
+
+# Wyświetlenie danych
+View(logit_tree_data)
+
+# Model logitowy
+logit_model <- glm(
+  New_Variable ~ Species + Light + Microbe + 
+    factor(NSC_Imp_quartiles) + factor(LIG_Imp_quartiles),
+  data = logit_tree_data,
+  family = binomial
+)
+
+# Podsumowanie modelu
+summary(logit_model)
+
+# Redukcja modelu do zmiennych istotnych
+library(MASS)
+logit_model_reduced <- stepAIC(logit_model,direction="backward") 
+```
+Model logitowy został zastosowany do analizy występowania zdarzeń (śmierci drzew) w 63 dniu eksperymentu. Zmienna New_Variable przyjmuje wartość 1 dla zdarzeń w dniu 63 i 0 dla pozostałych.
+
+Nasze wyniki pozwalają nam podzielić zmienne w początkowym modelu na istotne i nieistotne: 
+
+  Istotne p < 0.05
+
+Intercept:  p = 0.022
+SpeciesAcsa: p = 0.0489
+LightLow: p < 0.001
+MicrobeControl: p < 0.001
+MicrobeSmall: p = 0.0104
+
+  Nieistotne p > 0.05
+
+SpeciesAcru
+MicrobeLarge
+factor(NSC_Imp_quartiles)
+factor(LIG_Imp_quartiles)
+
+
+Statystyki modelu:
+AIC - 605.11
+Null Deviance (Odchylenie zerowe) - 671.76 (pokazuje poziom błędu dla modelu bez zmiennych wyjaśniających)
+Residual Deviance (Odchylenie resztowe) - 579.11 (wskazuje na poprawę dopasowania po uwzględnieniu zmiennych.)
+
+Spadek z 671.76 do 579.11 oznacza, że uwzględnienie zmiennych wyjaśniających znacząco poprawiło dopasowanie modelu.
+
+Kryterium AIC-Im niższa wartość AIC, tym lepsze dopasowanie modelu przy uwzględnieniu liczby zmiennych.
+
+Początkowe AIC - 605.11
+
+Krok 1: Usunięto factor(NSC_Imp_quartiles) (AIC = 599.34).
+Krok 2: Usunięto factor(LIG_Imp_quartiles) (AIC = 595.44).
+
+Po drugim kroku nasze AIC jest najniższe, więc ten model uznajemy za ostateczny, ponieważ wskazuje na najlepsze dopasowanie.
+
+Interpretacja zmiennych w ostatecznym modelu:
+
+Istotne zmienne w ostatecznym modelu (p < 0.05):
+
+Intercept - Wskazuje bazowe prawdopodobieństwo zdarzenia w dniu 63, przy założeniu, że wszystkie zmienne predykcyjne są na poziomie referencyjnym.
+
+SpeciesAcsa - Gatunek Acsa wykazuje istotny pozytywny wpływ na występowanie zdarzenia w dniu 63 w porównaniu do gatunku referencyjnego (Acne).
+
+LightLow - Niskie oświetlenie istotnie zmniejsza prawdopodobieństwo zdarzenia w dniu 63 w porównaniu do grupy referencyjnej.
+
+MicrobeControl - Mikrob kontrolny znacząco zwiększa prawdopodobieństwo zdarzenia w dniu 63 w porównaniu do grupy referencyjnej.
+
+MicrobeSmall - Mały mikrob istotnie zmniejsza prawdopodobieństwo zdarzenia w dniu 63 w porównaniu do grupy referencyjnej.
+
+Zmienne nieistotne (p > 0.05):
+
+SpeciesAcru:
+Brak istotnego wpływu gatunku Acru na prawdopodobieństwo zdarzenia w dniu 63.
+
+MicrobeLarge:
+Nie wykazuje istotnego wpływu na zdarzenia w dniu 63
+
+
+```{r, echo=TRUE, message=FALSE, warning=FALSE}
+# Diagnostyka modelu
+# Wykres reszt
+par(mfrow = c(2, 2))
+plot(logit_model_reduced)
+
+# Analiza reszt
+library(broom)
+library(ggplot2)
+
+# Wyciągnięcie reszt
+logit_tree_data$residuals <- residuals(logit_model_reduced, type = "deviance")
+
+# Wykres reszt względem dopasowanej wartości
+ggplot(logit_tree_data, aes(x = fitted(logit_model_reduced), y = residuals)) +
+  geom_point() +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  labs(title = "Reszty względem dopasowanej wartości",
+       x = "Dopasowane wartości",
+       y = "Reszty")
+
+```
+Wykres diagnostyczny dla modelu logitowego:
+
+1.Residuals vs. Fitted:
+Wykres przedstawia reszty (różnice między wartościami obserwowanymi a przewidywanymi przez model) w funkcji dopasowanych wartości.
+Na wykresie widzimy, że punkty są stosunkowo równomiernie rozmieszczone wokół linii, co sugeruje, że model nie wykazuje poważnych błędów systematycznych.
+
+2.Q-Q Residuals
+
+Wykres kwantylowo-kwantylowy porównuje rozkład reszt z teoretycznym rozkładem reszt rozkładu normalnego.
+Na widocznym wykresie większość punktów układa się wzdłuż linii prostej, co sugeruje, że reszty mają rozkład zbliżony do normalnego, ale pewne odchylenia na krańcach mogą wskazywać na obserwacje nietypowe.
+
+3.Scale-Location:
+
+Wykres, który służy do analizy homoskedastyczności- jednorodności wariancji.
+NA widocznym wykresie rozkład punktów nie wykazuje wyraźnego trendu, co wskazuje na stałość wariancji reszt.
+
+4.Residuals vs. Leverage:
+
+Wykres, który identyfikuje punkty odstające, które mogą mieć duży wpływ na model.
+Obserwacje 238 i 249 są bardziej wpływowe niż inne, ale nie na tyle, aby wymagały podjęcia działań. Ten wykres sugeruje, że model jest stabilny pod względem wpływu poszczególnych obserwacji. 
+
+Wnioski:
+Przeprowadzona analiza diagnostyczna wskazuje na brak poważnych błędów systematycznych.Reszty są równomiernie rozmieszczone wokół dopasowanych wartości, co sugeruje, że model nie narusza założenia liniowości. Wykresy Q-Q potwierdzają, że reszty są zbliżone do rozkładu normalnego, choć drobne odchylenia na krańcach wskazują na obecność nietypowych obserwacji, które mogą wymagać dalszej uwagi. Jednocześnie analiza homoskedastyczności nie ujawnia wyraźnych problemów związanych z jednorodnością wariancji reszt, co świadczy o stabilności modelu. Wykres Residuals vs. Leverage pokazuje, że chociaż obserwacje 238 i 249 mają pewien wpływ na model, to ich znaczenie nie jest na tyle duże, aby negatywnie wpływać na stabilność wyników. Ogólnie rzecz biorąc, model logitowy dobrze spełnia swoje założenia i jest odpowiedni do analizy zależności między zmiennymi. 

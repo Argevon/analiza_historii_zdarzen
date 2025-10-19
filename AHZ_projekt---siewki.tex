@@ -1,0 +1,2699 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Analiza przeżycia sadzonek drzew},
+  pdfauthor={Kamil Laskowski},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Analiza przeżycia sadzonek drzew}
+\author{Kamil Laskowski}
+\date{2025-02-10}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\section{Wstęp}\label{wstux119p}
+
+Analiza przeżycia drzewek z uwzględnieniem wpływu gatunku, warunków
+świetlnych, typów filtratu mikrobiologicznego oraz cech funkcjonalnych
+takich jak kolonizacja AMF, zawartość fenoli, ligniny i węglowodanów
+niestrukturalnych.
+
+\section{1. Charakterystyka zbioru
+danych}\label{charakterystyka-zbioru-danych}
+
+Charakterystyka zbioru danych Wybrane przez nas dane odnoszą się do
+siewek trzech gatunków drzew z rodzaju Acer, które zostały zebrane w
+celu zrozumienia tolerancji na cień w kontekście interakcji z
+mikroorganizmami oraz cech funkcjonalnych, które wpływają na ich
+przeżywalność w różnych warunkach oświetleniowych. Celem badania było
+zbadanie mechanizmów odpowiedzialnych za tolerancję na cień, co ma
+kluczowe znaczenie dla dynamiki społeczności leśnych.
+
+Dane te pochodzą z eksperymentu przeprowadzonego w szklarni, w którym
+zastosowano pełny projekt blokowy z trzema różnymi gatunkami drzew,
+które różnią się tolerancją na cień. Siewki były hodowane w dwóch
+poziomach światła (2\% i 30\% pełnego światła słonecznego), a także były
+poddawane działaniu różnych filtratów mikrobiologicznych. Zebrano dane
+dotyczące 1920 siewek, które były monitorowane pod kątem przeżywalności
+co trzy dni, a także wybierano losowe podzbiory do pomiaru cech w
+odstępach czasowych - 3, 6 i 9 tygodni.
+
+\paragraph{Liczebność próby:
+1920}\label{liczebnoux15bux107-pruxf3by-1920}
+
+\paragraph{\texorpdfstring{Źródło danych:
+\url{https://www.kaggle.com/datasets/yekenot/tree-survival-prediction-2/data}}{Źródło danych: https://www.kaggle.com/datasets/yekenot/tree-survival-prediction-2/data}}\label{ux17aruxf3dux142o-danych-httpswww.kaggle.comdatasetsyekenottree-survival-prediction-2data}
+
+\subsubsection{Wybrane zmienne:}\label{wybrane-zmienne}
+
+\paragraph{Zmienne jakościowe:}\label{zmienne-jakoux15bciowe}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Species} --- Gatunek drzewa (Acsa, Acru, Acne).
+\item
+  \textbf{Light} --- Poziom światła:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Low = 2\% pełnego światła słonecznego
+  \item
+    High = 30\% pełnego światła słonecznego
+  \end{itemize}
+\item
+  \textbf{Microbe}:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Small}: \textless20 µm filtrat
+  \item
+    \textbf{Large}: 40-250 µm filtrat
+  \item
+    \textbf{Combined}: oba filtraty
+  \item
+    \textbf{Control}: sterylizowany filtrat
+  \item
+    \textbf{None}: brak filtratu - w naszym przypadku będzie
+    wyeliminowany ze względu na braki wartości imputowanych dla
+    zmiennych AMF\_Imp, PHN\_Imp, NSC\_Imp, LIG\_Imp.
+  \end{itemize}
+\item
+  \textbf{Event} --- Status siewki:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    0 = zebrana lub eksperyment zakończony
+  \item
+    1 = martwa
+  \end{itemize}
+\item
+  \textbf{Bench} --- Numer rzędu, na którym rosła siewka.
+\end{itemize}
+
+\paragraph{Zmienne ilościowe:}\label{zmienne-iloux15bciowe}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Time} --- Liczba dni w eksperymencie do momentu zbioru,
+  śmierci lub zakończenia eksperymentu.
+\item
+  \textbf{AMF\_Imp} --- Procent kolonizacji AMF, imputowany dla analiz.
+\item
+  \textbf{PHN\_Imp} --- Zawartość fenoli, imputowana dla analiz.
+\item
+  \textbf{NSC\_Imp} --- Procent suchej masy węglowodanów
+  niestrukturalnych, imputowany dla analiz.
+\item
+  \textbf{LIG\_Imp} --- Procent suchej masy ligniny, imputowany dla
+  analiz.
+\end{itemize}
+
+\paragraph{Zmienne pominięte:}\label{zmienne-pominiux119te}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Harvest} --- Czas (w tygodniach) zbioru siewki do pomiaru cech
+  (3, 6 lub 9 tygodni). - w naszym przypadku, nie ma to takiego
+  znaczenia, gdyż zebraną siewkę traktujemy jako cenzurowaną
+\item
+  \textbf{AMF} --- Procent kolonizacji przez grzyby mikoryzowe. -
+  Zawiera brak danych dla siewek obumarłych
+\item
+  \textbf{Phenolics} --- Zawartość fenoli, obliczana w nmol ekwiwalentów
+  kwasu galusowego na mg suchego ekstraktu. - Zawiera brak danych dla
+  siewek obumarłych
+\item
+  \textbf{NSC} --- Procent suchej masy węglowodanów niestrukturalnych. -
+  Zawiera brak danych dla siewek obumarłych
+\item
+  \textbf{Lignin} --- Procent suchej masy ligniny. - Zawiera brak danych
+  dla siewek obumarłych
+\item
+  \textbf{Adult} --- Liczba dorosłych drzew używanych do zbierania
+  gleby.
+\end{itemize}
+
+\section{2. Eksploracja danych:}\label{eksploracja-danych}
+
+\begin{verbatim}
+##    Species             Light             Microbe              Bench    
+##  Length:2400        Length:2400        Length:2400        Min.   :1.0  
+##  Class :character   Class :character   Class :character   1st Qu.:2.0  
+##  Mode  :character   Mode  :character   Mode  :character   Median :3.5  
+##                                                           Mean   :3.5  
+##                                                           3rd Qu.:5.0  
+##                                                           Max.   :6.0  
+##                                                                        
+##       Time           Event           AMF_Imp          PHN_Imp       
+##  Min.   :15.00   Min.   :0.0000   Min.   :  0.00   Min.   :-0.4100  
+##  1st Qu.:21.00   1st Qu.:0.0000   1st Qu.:  0.57   1st Qu.: 0.0200  
+##  Median :42.00   Median :0.0000   Median : 25.02   Median : 0.1500  
+##  Mean   :44.66   Mean   :0.2608   Mean   : 32.48   Mean   : 0.1657  
+##  3rd Qu.:63.00   3rd Qu.:1.0000   3rd Qu.: 64.89   3rd Qu.: 0.3000  
+##  Max.   :63.00   Max.   :1.0000   Max.   :100.00   Max.   : 0.7100  
+##                                   NA's   :480      NA's   :480      
+##     NSC_Imp          LIG_Imp      
+##  Min.   : 0.440   Min.   : 1.190  
+##  1st Qu.: 7.968   1st Qu.: 6.997  
+##  Median :10.040   Median : 8.225  
+##  Mean   :10.137   Mean   : 8.812  
+##  3rd Qu.:12.315   3rd Qu.:11.102  
+##  Max.   :22.610   Max.   :19.170  
+##  NA's   :480      NA's   :480
+\end{verbatim}
+
+Z pliku CSV wyfiltrowaliśmy jedynie te zmienne, które chcemy zachować w
+dalszej analizie.
+
+Możemy zauważyć, że mamy w kolumnach AMF\_Imp, PHN\_Imp, NSC\_Imp,
+LIG\_Imp 257 braków - każdy z braków jest dla tej samej kolumny, więc te
+480 obserwacji wyeliminujemy.
+
+\begin{verbatim}
+## Ilość NA to: 0
+\end{verbatim}
+
+Rozkłady zmiennych:
+\includegraphics{AHZ_projekt---siewki_files/figure-latex/unnamed-chunk-3-1.pdf}
+Każda zmienna jakościowa, poza Event oznaczającą wystąpienie ``śmierci''
+sadzonki, jest rozłożona równomiernie, co jest zrozumiałe ze względu na
+specyfikę badania - badacze celowo wybrali równe ilości różnych gatunków
+drzew, podzielili na pół cały zbiór pod względem dostępu do światła itd.
+
+Zmienna Event natomiast liczy 626 wartości dla wystąpienia wydarzenia
+(wartość 1 w kolumnie) i 1774 wartości cezurowane.
+
+\begin{verbatim}
+## 
+##    0    1 
+## 1774  626
+\end{verbatim}
+
+Histogramy cech ilościowych:
+
+\includegraphics{AHZ_projekt---siewki_files/figure-latex/unnamed-chunk-5-1.pdf}
+Time Średni czas wynosi 44,26 dni, a 70\% danych koncentruje się w
+przedziale od 21 do 63 dni - co oczywiste, ponieważ najczęściej
+występujące wartości koncentrują się w okół tygodni 3, 6 i 9, kiedy to
+zbierano część roślin.
+
+Event Zmienna zerojedynkowa, która informuje o statusie siewki. W
+badaniu 26,35\% siewek zostało uznanych za martwe (1), podczas gdy
+pozostałe 73,65\% (0) są jednostkami cezurowanymi.
+
+AMF\_Imp Przedstawia procent kolonizacji przez AMF. Średnia wartość
+kolonizacji wynosi 32,48\% (z czego zdecydowana większość ma raczej pare
+procent), a 70\% obserwacji koncentruje się w przedziale od 0 do
+64,89\%. Wysoki procent kolonizacji sugeruje pozytywny wpływ AMF na
+zdrowie drzew, co może poprawić ich rozwój.
+
+PHN\_Imp Zmienna, która określa zawartość fenoli. Średnia wartość fenoli
+w badanej próbie wynosi 0,1657, z lekką asymetrią w rozkładzie
+wskazującą na obecność wartości ekstremalnych.
+
+NSC\_Imp Pokazuje procent suchej masy węglowodanów niestrukturalnych.
+Średnia wartość wynosi 10,137, a wartości te oscylują w przedziale
+między 0,44 a 22,61. Zmienność w tej zmiennej może świadczyć o różnych
+strategiach przechowywania energii przez drzewa.
+
+LIG\_Imp Zmienna, która mierzy procent suchej masy ligniny. Średnia
+wynosi 8,812, a 70\% wartości zmienia się w przedziale od 1,19 do 19,17.
+Rozkład wskazuje na zróżnicowanie w składzie ligniny, co jest kluczowe
+dla oceny struktury i wytrzymałości drzew.
+
+\section{3. Estymatory funkcji
+trwania:}\label{estymatory-funkcji-trwania}
+
+Użyjemy jedynie estymatora Kaplana-Meiera, który lepiej sprawdza się dla
+danych z dużą ilością próby.
+
+\subsection{Estymator Kaplana-Meiera z przedziałami ufności typu log dla
+esytmowanej
+f.~trwania.}\label{estymator-kaplana-meiera-z-przedziaux142ami-ufnoux15bci-typu-log-dla-esytmowanej-f.-trwania.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(km)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Call: survfit(formula = Surv(Time, Event) ~ 1, data = cleaned_tree_data, 
+##     conf.type = "log")
+## 
+##  time n.risk n.event survival  std.err lower 95% CI upper 95% CI
+##    15   1920       2    0.999 0.000736        0.998        1.000
+##    17   1918       4    0.997 0.001274        0.994        0.999
+##    18   1914       7    0.993 0.001872        0.990        0.997
+##    19   1907       2    0.992 0.002009        0.988        0.996
+##    20   1905       5    0.990 0.002317        0.985        0.994
+##    21   1900       5    0.987 0.002587        0.982        0.992
+##    22   1415       7    0.982 0.003165        0.976        0.988
+##    23   1408       7    0.977 0.003648        0.970        0.984
+##    24   1401      10    0.970 0.004236        0.962        0.979
+##    25   1391       1    0.970 0.004290        0.961        0.978
+##    26   1390       3    0.967 0.004448        0.959        0.976
+##    27   1387       7    0.963 0.004793        0.953        0.972
+##    28   1380       7    0.958 0.005112        0.948        0.968
+##    29   1373       7    0.953 0.005409        0.942        0.963
+##    30   1366       7    0.948 0.005687        0.937        0.959
+##    31   1359       7    0.943 0.005950        0.931        0.955
+##    32   1352       6    0.939 0.006164        0.927        0.951
+##    33   1346       9    0.933 0.006468        0.920        0.945
+##    34   1337      10    0.926 0.006785        0.912        0.939
+##    35   1327       8    0.920 0.007025        0.906        0.934
+##    36   1319      11    0.912 0.007338        0.898        0.927
+##    37   1308       6    0.908 0.007500        0.894        0.923
+##    38   1302       3    0.906 0.007580        0.891        0.921
+##    39   1299       3    0.904 0.007658        0.889        0.919
+##    40   1296       7    0.899 0.007836        0.884        0.915
+##    41   1289       4    0.896 0.007935        0.881        0.912
+##    42   1285       3    0.894 0.008007        0.879        0.910
+##    43    802       2    0.892 0.008141        0.876        0.908
+##    44    800       3    0.889 0.008337        0.872        0.905
+##    45    797       2    0.886 0.008464        0.870        0.903
+##    46    795       5    0.881 0.008770        0.864        0.898
+##    47    790       4    0.876 0.009004        0.859        0.894
+##    48    786       2    0.874 0.009119        0.856        0.892
+##    49    784       2    0.872 0.009231        0.854        0.890
+##    51    782       2    0.870 0.009341        0.852        0.888
+##    52    780       2    0.867 0.009449        0.849        0.886
+##    53    778       2    0.865 0.009555        0.847        0.884
+##    54    776       1    0.864 0.009608        0.845        0.883
+##    55    775       2    0.862 0.009712        0.843        0.881
+##    56    773       2    0.860 0.009814        0.841        0.879
+##    57    771       1    0.859 0.009864        0.839        0.878
+##    58    770       1    0.857 0.009914        0.838        0.877
+##    59    769       1    0.856 0.009964        0.837        0.876
+##    63    768     314    0.506 0.016293        0.475        0.539
+\end{verbatim}
+
+\subsection{Krzywa przeżycia dla estymatora
+Kaplana-Meiera.}\label{krzywa-przeux17cycia-dla-estymatora-kaplana-meiera.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(km)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{AHZ_projekt---siewki_files/figure-latex/unnamed-chunk-8-1.pdf}
+\#\# Interpretacja:
+
+time -- czas, w którym występowały zdarzenia, czyli liczba dni do
+obumarcia sadzonki. W przypadku omawianych danych, są to dni od 15 do 63
+(końca eksperymentu - 9 tygodnia.
+
+n.risk -- liczba jednostek narażonych w danym momencie -pozostających w
+próbie. Dla time = 15 (pierwszy moment wystąpienia zdarzenia), wartość
+wynosi 1920 - początkowa ilość sadzonek, po wyeliminowaniu NA z danych;
+
+n.event -- to liczba zdarzeń jaka wystąpiła w danym przedziale czasu.
+Tak też, w 63 dniu badania, mamy 314 zdarzeń świadczących o obumarciu
+sadzonki, 454 przetrwały do końca eksperymentu. w tych 50) odeszło z
+banku; survival -- wartość estymowanej funkcji trwania, czyli
+prawdopodobieństwo; std.err -- odchylenie standardowe estymatora; lower
+95\% CI -- dolna granica przedziału ufności; upper 95\% CI -- górna
+granica przedziału ufności. Interpretacja wartości estymatora -- W
+przypadku, w którym dana sadzonka ``dotrwa'' do 63 dnia badania,
+prawdopodobieństwo przeżycia wynosci 50.6\%. W dniu 59 jest to jeszcze
+85.6\%, co oznacza skokowy wzrost ``śmierci'' sadzonek w końcowej fazie
+eksperymentu.
+
+\subsection{Estymator Kaplana-Meiera dla poszczególnych
+zmiennych:}\label{estymator-kaplana-meiera-dla-poszczeguxf3lnych-zmiennych}
+
+\subsubsection{Species:}\label{species}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{km\_species}\OtherTok{=}\FunctionTok{survfit}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(Time, Event) }\SpecialCharTok{\textasciitilde{}}\NormalTok{Species, }\AttributeTok{conf.type=}\StringTok{"log"}\NormalTok{, }\AttributeTok{data=}\NormalTok{cleaned\_tree\_data)}
+\FunctionTok{summary}\NormalTok{(km\_species)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Call: survfit(formula = Surv(Time, Event) ~ Species, data = cleaned_tree_data, 
+##     conf.type = "log")
+## 
+##                 Species=Acne 
+##  time n.risk n.event survival std.err lower 95% CI upper 95% CI
+##    18    640       1    0.998 0.00156        0.995        1.000
+##    19    639       2    0.995 0.00270        0.990        1.000
+##    21    637       1    0.994 0.00312        0.988        1.000
+##    22    476       5    0.983 0.00557        0.972        0.994
+##    24    471       2    0.979 0.00628        0.967        0.992
+##    25    469       1    0.977 0.00661        0.964        0.990
+##    28    468       5    0.967 0.00802        0.951        0.982
+##    30    463       3    0.960 0.00874        0.943        0.978
+##    31    460       6    0.948 0.01001        0.928        0.968
+##    33    454       5    0.937 0.01094        0.916        0.959
+##    34    449       7    0.923 0.01208        0.899        0.947
+##    36    442       4    0.914 0.01267        0.890        0.940
+##    37    438       3    0.908 0.01309        0.883        0.934
+##    40    435       6    0.896 0.01387        0.869        0.923
+##    43    269       2    0.889 0.01455        0.861        0.918
+##    45    267       1    0.886 0.01487        0.857        0.915
+##    46    266       3    0.876 0.01578        0.845        0.907
+##    49    263       1    0.872 0.01607        0.841        0.904
+##    51    262       1    0.869 0.01635        0.838        0.902
+##    52    261       2    0.862 0.01689        0.830        0.896
+##    53    259       1    0.859 0.01715        0.826        0.893
+##    54    258       1    0.856 0.01740        0.822        0.890
+##    55    257       1    0.852 0.01765        0.818        0.888
+##    63    256     101    0.516 0.02814        0.464        0.574
+## 
+##                 Species=Acru 
+##  time n.risk n.event survival std.err lower 95% CI upper 95% CI
+##    15    640       2    0.997 0.00221        0.993        1.000
+##    17    638       2    0.994 0.00312        0.988        1.000
+##    18    636       6    0.984 0.00490        0.975        0.994
+##    20    630       4    0.978 0.00578        0.967        0.990
+##    21    626       4    0.972 0.00654        0.959        0.985
+##    23    462       4    0.963 0.00771        0.948        0.979
+##    24    458       8    0.947 0.00960        0.928        0.966
+##    26    450       2    0.942 0.01001        0.923        0.962
+##    27    448       7    0.928 0.01130        0.906        0.950
+##    29    441       3    0.921 0.01179        0.899        0.945
+##    30    438       4    0.913 0.01241        0.889        0.938
+##    32    434       3    0.907 0.01285        0.882        0.932
+##    33    431       4    0.898 0.01340        0.872        0.925
+##    34    427       1    0.896 0.01354        0.870        0.923
+##    35    426       3    0.890 0.01392        0.863        0.918
+##    36    423       7    0.875 0.01476        0.847        0.905
+##    38    416       1    0.873 0.01488        0.844        0.903
+##    39    415       3    0.867 0.01521        0.837        0.897
+##    41    412       2    0.862 0.01542        0.833        0.893
+##    42    410       3    0.856 0.01573        0.826        0.888
+##    44    247       1    0.853 0.01605        0.822        0.885
+##    45    246       1    0.849 0.01635        0.818        0.882
+##    47    245       1    0.846 0.01665        0.814        0.879
+##    48    244       2    0.839 0.01722        0.806        0.873
+##    51    242       1    0.835 0.01749        0.802        0.870
+##    56    241       1    0.832 0.01776        0.798        0.867
+##    57    240       1    0.828 0.01802        0.794        0.865
+##    63    239     100    0.482 0.02844        0.429        0.541
+## 
+##                 Species=Acsa 
+##  time n.risk n.event survival std.err lower 95% CI upper 95% CI
+##    17    640       2    0.997 0.00221        0.993        1.000
+##    20    638       1    0.995 0.00270        0.990        1.000
+##    22    477       2    0.991 0.00399        0.983        0.999
+##    23    475       3    0.985 0.00536        0.974        0.995
+##    26    472       1    0.983 0.00574        0.972        0.994
+##    28    471       2    0.979 0.00643        0.966        0.991
+##    29    469       4    0.970 0.00761        0.955        0.985
+##    31    465       1    0.968 0.00787        0.953        0.984
+##    32    464       3    0.962 0.00861        0.945        0.979
+##    34    461       2    0.958 0.00906        0.940        0.976
+##    35    459       5    0.947 0.01010        0.928        0.967
+##    37    454       3    0.941 0.01066        0.920        0.962
+##    38    451       2    0.937 0.01101        0.916        0.959
+##    40    449       1    0.935 0.01118        0.913        0.957
+##    41    448       2    0.931 0.01151        0.908        0.953
+##    44    286       2    0.924 0.01232        0.900        0.949
+##    46    284       2    0.918 0.01306        0.892        0.944
+##    47    282       3    0.908 0.01409        0.881        0.936
+##    49    279       1    0.905 0.01441        0.877        0.933
+##    53    278       1    0.901 0.01472        0.873        0.931
+##    55    277       1    0.898 0.01502        0.869        0.928
+##    56    276       1    0.895 0.01532        0.865        0.925
+##    58    275       1    0.892 0.01560        0.862        0.923
+##    59    274       1    0.888 0.01588        0.858        0.920
+##    63    273     113    0.521 0.02807        0.468        0.579
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(km\_species, }\AttributeTok{col=}\FunctionTok{c}\NormalTok{(}\StringTok{"red"}\NormalTok{,}\StringTok{"green"}\NormalTok{, }\StringTok{"blue"}\NormalTok{))}
+\FunctionTok{legend}\NormalTok{(}\DecValTok{50}\NormalTok{,}\FloatTok{0.4}\NormalTok{,}\FunctionTok{c}\NormalTok{(}\StringTok{"Acne"}\NormalTok{,}\StringTok{"Acru"}\NormalTok{, }\StringTok{"Acsa"}\NormalTok{),}\AttributeTok{lty=}\DecValTok{1}\NormalTok{, }\AttributeTok{col=}\FunctionTok{c}\NormalTok{(}\StringTok{"red"}\NormalTok{,}\StringTok{"green"}\NormalTok{, }\StringTok{"blue"}\NormalTok{),}\AttributeTok{bty=}\StringTok{"n"}\NormalTok{,}\AttributeTok{cex=}\FloatTok{0.8}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{AHZ_projekt---siewki_files/figure-latex/unnamed-chunk-9-1.pdf}
+
+Interpretacja: Estymator wyznaczony dla zmiennej Species, pozwala
+porównać przypadki z podziałem na grupy według gatunku sadzonki.
+Najmniejszą szansą przeżycia charakteryzują się sadzonki gatunku Acru,
+Acsa zaś największą. Przykładowe prawdopodobieństwo przetrwania do 40
+dnia eksperymentu dla Acne wynosi 89.6\%, dla Acru 86.7, a dla Acsa
+93.5\%. Różnice pomiędzy gatunkami obserwujemy od początku eksperymentu
+- okolic 15 dnia, do samego końca trwania eksperymentu i są one mniej
+więcej takie same przez cały okres trwania eksperymentu.
+
+\paragraph{Testy istotności statystycznej
+zmiennej;}\label{testy-istotnoux15bci-statystycznej-zmiennej}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{options}\NormalTok{(}\AttributeTok{repos =} \FunctionTok{c}\NormalTok{(}\AttributeTok{CRAN =} \StringTok{"https://cloud.r{-}project.org/"}\NormalTok{))}
+\FunctionTok{install.packages}\NormalTok{(}\StringTok{"survMisc"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## package 'survMisc' successfully unpacked and MD5 sums checked
+## 
+## The downloaded binary packages are in
+##  C:\Users\Kamil_Laskowski\AppData\Local\Temp\RtmpuwM8jt\downloaded_packages
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(survMisc) }\CommentTok{\# zbiór testów dla różnych wag}
+
+\CommentTok{\# Test log{-}rank i test Peto{-}Peto}
+\NormalTok{test}\OtherTok{=}\FunctionTok{survdiff}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(Time,Event)}\SpecialCharTok{\textasciitilde{}}\NormalTok{Species, }\AttributeTok{data=}\NormalTok{cleaned\_tree\_data, }\AttributeTok{rho=}\DecValTok{1}\NormalTok{) }\CommentTok{\# test peto{-}peto}
+\NormalTok{test}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Call:
+## survdiff(formula = Surv(Time, Event) ~ Species, data = cleaned_tree_data, 
+##     rho = 1)
+## 
+##                N Observed Expected (O-E)^2/E (O-E)^2/V
+## Species=Acne 640      146      150     0.101     0.224
+## Species=Acru 640      163      141     3.134     6.720
+## Species=Acsa 640      140      157     1.870     4.253
+## 
+##  Chisq= 7.5  on 2 degrees of freedom, p= 0.02
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{test}\OtherTok{=}\FunctionTok{survdiff}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(Time,Event)}\SpecialCharTok{\textasciitilde{}}\NormalTok{Species, }\AttributeTok{rho=}\DecValTok{0}\NormalTok{, }\AttributeTok{data=}\NormalTok{cleaned\_tree\_data) }\CommentTok{\# test log{-}rank}
+\NormalTok{test}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Call:
+## survdiff(formula = Surv(Time, Event) ~ Species, data = cleaned_tree_data, 
+##     rho = 0)
+## 
+##                N Observed Expected (O-E)^2/E (O-E)^2/V
+## Species=Acne 640      165      169    0.0983     0.198
+## Species=Acru 640      181      159    2.9614     5.788
+## Species=Acsa 640      160      178    1.7521     3.631
+## 
+##  Chisq= 6.5  on 2 degrees of freedom, p= 0.04
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Test Fleminga{-}Harringtona}
+\NormalTok{test\_species}\OtherTok{=}\FunctionTok{survfit}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(Time,Event)}\SpecialCharTok{\textasciitilde{}}\NormalTok{Species, }\AttributeTok{data=}\NormalTok{cleaned\_tree\_data)}
+\NormalTok{t2}\OtherTok{=}\FunctionTok{ten}\NormalTok{(test\_species)}
+\FunctionTok{comp}\NormalTok{(t2,}\AttributeTok{p=}\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{,}\DecValTok{1}\NormalTok{,}\DecValTok{1}\NormalTok{,}\FloatTok{0.5}\NormalTok{,}\FloatTok{0.5}\NormalTok{),}\AttributeTok{q=}\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{,}\DecValTok{0}\NormalTok{,}\DecValTok{1}\NormalTok{,}\FloatTok{0.5}\NormalTok{,}\DecValTok{2}\NormalTok{)) }\CommentTok{\# różne wagi w testach Fleminga{-}Harringtona}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                   chiSq df pChisq
+## 1               6.45295  2      6
+## n              13.54136  2      1
+## sqrtN           9.83493  2      4
+## S1             10.18420  2      3
+## S2             10.19009  2      2
+## FH_p=0_q=1      0.44392  2      9
+## FH_p=1_q=0      7.51091  2      5
+## FH_p=1_q=1      0.52209  2      8
+## FH_p=0.5_q=0.5  1.56831  2      7
+## FH_p=0.5_q=2    0.15309  2     10
+## $tft
+##                          Q         Var        Z pNorm
+## 1              -2.5795e+01  2.4513e+02 -1.64753     6
+## n              -4.1831e+04  3.0396e+08 -2.39934     1
+## sqrtN          -1.0314e+03  2.5848e+05 -2.02858     2
+## S1             -2.2814e+01  1.4040e+02 -1.92540     4
+## S2             -2.2800e+01  1.4014e+02 -1.92600     3
+## FH_p=0_q=1     -8.4254e-01  3.1491e+00 -0.47478     9
+## FH_p=1_q=0     -2.4953e+01  1.9846e+02 -1.77123     5
+## FH_p=1_q=1     -7.4850e-01  2.3603e+00 -0.48720     8
+## FH_p=0.5_q=0.5 -3.4627e+00  2.1761e+01 -0.74230     7
+## FH_p=0.5_q=2   -8.6932e-02  5.0340e-02 -0.38745    10
+## 
+## $scores
+## [1] 1 2 3
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{b}\OtherTok{=}\FunctionTok{attr}\NormalTok{(t2,}\StringTok{"lrt"}\NormalTok{)}
+\NormalTok{c}\OtherTok{=}\FunctionTok{attr}\NormalTok{(t2,}\StringTok{"tft"}\NormalTok{)}
+\FunctionTok{cbind}\NormalTok{(b}\SpecialCharTok{$}\NormalTok{W,b}\SpecialCharTok{$}\NormalTok{pChisq,c}\SpecialCharTok{$}\NormalTok{tft}\SpecialCharTok{$}\NormalTok{pNorm)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##       [,1]             [,2]                  [,3]                
+##  [1,] "1"              "0.0396972411453023"  "0.0994482014298264"
+##  [2,] "n"              "0.00114691233498287" "0.0164247674721953"
+##  [3,] "sqrtN"          "0.00731766120683475" "0.0425006901681453"
+##  [4,] "S1"             "0.00614508791204282" "0.0541787258824649"
+##  [5,] "S2"             "0.00612702633093609" "0.0541047132967936"
+##  [6,] "FH_p=0_q=1"     "0.800946712088435"   "0.634942249654904" 
+##  [7,] "FH_p=1_q=0"     "0.0233897724814924"  "0.076523290718904" 
+##  [8,] "FH_p=1_q=1"     "0.770247737450353"   "0.626117259666679" 
+##  [9,] "FH_p=0.5_q=0.5" "0.456504728156988"   "0.457906246721122" 
+## [10,] "FH_p=0.5_q=2"   "0.92631257893507"    "0.69841941030849"
+\end{verbatim}
+
+Interpretacja: Wyniki testu log-rank wskazują, czy różnice w krzywych
+przeżycia dla trzech gatunków są istotne statystycznie. Jeżeli p-wartość
+w wyniku testu jest niższa od poziomu istotności (np. 0,05), możemy
+stwierdzić, że różnice w przeżywalności między gatunkami są
+statystycznie istotne. Test Peto-Peto działa podobnie jak test log-rank,
+ale jest bardziej odporny na duże różnice w liczbie obserwacji na
+początku badania. Prawidłowa interpretacja jest taka sama jak w
+przypadku testu log-rank --- niska p-wartość sugeruje, że różnice są
+istotne.
+
+Wszystkie przeprowadzone testy (log-rank, Peto-Peto i
+Fleminga-Harringtona) potwierdzają istotność różnic w przeżywalności
+pomiędzy gatunkami drzew, co wskazuje, że zmienna Species istotnie
+wpływa na czas trwania życia sadzonek w trakcie eksperymentu. Na
+przykładzie wyników dla Acsa, które wykazywały najwyższe
+prawdopodobieństwo przeżycia, możemy wnioskować o większej tolerancji na
+niekorzystne warunki w porównaniu do Acru.
+
+\subsubsection{Light:}\label{light}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{km\_light}\OtherTok{=}\FunctionTok{survfit}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(Time, Event) }\SpecialCharTok{\textasciitilde{}}\NormalTok{Light, }\AttributeTok{conf.type=}\StringTok{"log"}\NormalTok{, }\AttributeTok{data=}\NormalTok{cleaned\_tree\_data)}
+\FunctionTok{summary}\NormalTok{(km\_light)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Call: survfit(formula = Surv(Time, Event) ~ Light, data = cleaned_tree_data, 
+##     conf.type = "log")
+## 
+##                 Light=High 
+##  time n.risk n.event survival std.err lower 95% CI upper 95% CI
+##    17    960       2    0.998 0.00147        0.995        1.000
+##    18    958       1    0.997 0.00180        0.993        1.000
+##    20    957       4    0.993 0.00275        0.987        0.998
+##    21    953       1    0.992 0.00293        0.986        0.997
+##    22    712       2    0.989 0.00353        0.982        0.996
+##    23    710       4    0.983 0.00447        0.975        0.992
+##    24    706       2    0.981 0.00487        0.971        0.990
+##    26    704       2    0.978 0.00524        0.968        0.988
+##    28    702       2    0.975 0.00559        0.964        0.986
+##    29    700       3    0.971 0.00606        0.959        0.983
+##    30    697       3    0.967 0.00650        0.954        0.979
+##    31    694       1    0.965 0.00664        0.952        0.978
+##    32    693       3    0.961 0.00703        0.947        0.975
+##    33    690       5    0.954 0.00764        0.939        0.969
+##    34    685       3    0.950 0.00798        0.934        0.966
+##    35    682       3    0.946 0.00830        0.930        0.962
+##    36    679       4    0.940 0.00871        0.923        0.957
+##    37    675       3    0.936 0.00899        0.918        0.954
+##    38    672       1    0.935 0.00909        0.917        0.953
+##    40    671       1    0.933 0.00918        0.915        0.951
+##    41    670       2    0.930 0.00936        0.912        0.949
+##    44    428       1    0.928 0.00959        0.910        0.947
+##    45    427       1    0.926 0.00981        0.907        0.945
+##    46    426       2    0.922 0.01023        0.902        0.942
+##    47    424       1    0.920 0.01044        0.899        0.940
+##    49    423       1    0.917 0.01064        0.897        0.938
+##    51    422       1    0.915 0.01083        0.894        0.937
+##    54    421       1    0.913 0.01102        0.892        0.935
+##    55    420       1    0.911 0.01121        0.889        0.933
+##    56    419       1    0.909 0.01139        0.887        0.931
+##    58    418       1    0.906 0.01157        0.884        0.929
+##    63    417     177    0.522 0.02293        0.479        0.569
+## 
+##                 Light=Low 
+##  time n.risk n.event survival std.err lower 95% CI upper 95% CI
+##    15    960       2    0.998 0.00147        0.995        1.000
+##    17    958       2    0.996 0.00208        0.992        1.000
+##    18    956       6    0.990 0.00328        0.983        0.996
+##    19    950       2    0.987 0.00359        0.980        0.995
+##    20    948       1    0.986 0.00373        0.979        0.994
+##    21    947       4    0.982 0.00426        0.974        0.991
+##    22    703       5    0.975 0.00525        0.965        0.986
+##    23    698       3    0.971 0.00576        0.960        0.982
+##    24    695       8    0.960 0.00692        0.946        0.974
+##    25    687       1    0.959 0.00705        0.945        0.972
+##    26    686       1    0.957 0.00717        0.943        0.971
+##    27    685       7    0.947 0.00800        0.932        0.963
+##    28    678       5    0.940 0.00853        0.924        0.957
+##    29    673       4    0.935 0.00892        0.917        0.952
+##    30    669       4    0.929 0.00929        0.911        0.948
+##    31    665       6    0.921 0.00982        0.902        0.940
+##    32    659       3    0.917 0.01007        0.897        0.937
+##    33    656       4    0.911 0.01039        0.891        0.932
+##    34    652       7    0.901 0.01092        0.880        0.923
+##    35    645       5    0.894 0.01127        0.872        0.917
+##    36    640       7    0.884 0.01174        0.862        0.908
+##    37    633       3    0.880 0.01193        0.857        0.904
+##    38    630       2    0.877 0.01205        0.854        0.901
+##    39    628       3    0.873 0.01224        0.850        0.898
+##    40    625       6    0.865 0.01259        0.841        0.890
+##    41    619       2    0.862 0.01270        0.838        0.887
+##    42    617       3    0.858 0.01287        0.833        0.884
+##    43    374       2    0.853 0.01320        0.828        0.880
+##    44    372       2    0.849 0.01352        0.823        0.876
+##    45    370       1    0.846 0.01368        0.820        0.874
+##    46    369       3    0.840 0.01413        0.812        0.868
+##    47    366       3    0.833 0.01457        0.805        0.862
+##    48    363       2    0.828 0.01484        0.800        0.858
+##    49    361       1    0.826 0.01498        0.797        0.856
+##    51    360       1    0.824 0.01511        0.794        0.854
+##    52    359       2    0.819 0.01537        0.789        0.850
+##    53    357       2    0.814 0.01562        0.784        0.846
+##    55    355       1    0.812 0.01575        0.782        0.844
+##    56    354       1    0.810 0.01587        0.779        0.841
+##    57    353       1    0.807 0.01599        0.777        0.839
+##    59    352       1    0.805 0.01611        0.774        0.837
+##    63    351     137    0.491 0.02315        0.448        0.538
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(km\_light, }\AttributeTok{col=}\FunctionTok{c}\NormalTok{(}\StringTok{"red"}\NormalTok{,}\StringTok{"green"}\NormalTok{))}
+\FunctionTok{legend}\NormalTok{(}\DecValTok{50}\NormalTok{,}\FloatTok{0.4}\NormalTok{,}\FunctionTok{c}\NormalTok{(}\StringTok{"High"}\NormalTok{,}\StringTok{"Low"}\NormalTok{),}\AttributeTok{lty=}\DecValTok{1}\NormalTok{, }\AttributeTok{col=}\FunctionTok{c}\NormalTok{(}\StringTok{"red"}\NormalTok{,}\StringTok{"green"}\NormalTok{),}\AttributeTok{bty=}\StringTok{"n"}\NormalTok{,}\AttributeTok{cex=}\FloatTok{0.8}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{AHZ_projekt---siewki_files/figure-latex/unnamed-chunk-11-1.pdf}
+Interpretacja:
+
+Estymator wyznaczony dla zmiennej Light, pozwala porównać przypadki z
+podziałem na grupy według poziomu światła. Najmniejszą szansą przeżycia
+charakteryzują się siewki rosnące w warunkach Low(2\% pełnego światła
+słonecznego) natomiast siewki charakteryzujące się największym
+prawdopodobieństwem przetrwania rosną w warunkach High(30\% pełnego
+światła słonecznego).Przykładowe prawdopodobieństwo przetrwania do 40
+dnia eksperymentu dla warunków Low wynosi 86.5\%, a dla High 93.3\%.
+Różnice pomiędzy grupami obserwujemy od początku eksperymentu - okolice
+20 dnia i są one widoczne aż do końca eksperymentu.
+
+\paragraph{Testy istotności statystycznej
+zmiennej;}\label{testy-istotnoux15bci-statystycznej-zmiennej-1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Test log{-}rank i test Peto{-}Peto}
+\NormalTok{test}\OtherTok{=}\FunctionTok{survdiff}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(Time,Event)}\SpecialCharTok{\textasciitilde{}}\NormalTok{Light, }\AttributeTok{data=}\NormalTok{cleaned\_tree\_data, }\AttributeTok{rho=}\DecValTok{1}\NormalTok{) }\CommentTok{\# test Peto i Peto}
+\NormalTok{test }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Call:
+## survdiff(formula = Surv(Time, Event) ~ Light, data = cleaned_tree_data, 
+##     rho = 1)
+## 
+##              N Observed Expected (O-E)^2/E (O-E)^2/V
+## Light=High 960      211      239      3.27      10.3
+## Light=Low  960      238      210      3.71      10.3
+## 
+##  Chisq= 10.3  on 1 degrees of freedom, p= 0.001
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{test}\OtherTok{=}\FunctionTok{survdiff}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(Time,Event)}\SpecialCharTok{\textasciitilde{}}\NormalTok{Light, }\AttributeTok{rho=}\DecValTok{0}\NormalTok{, }\AttributeTok{data=}\NormalTok{cleaned\_tree\_data) }\CommentTok{\# test log{-}rank}
+\NormalTok{test }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Call:
+## survdiff(formula = Surv(Time, Event) ~ Light, data = cleaned_tree_data, 
+##     rho = 0)
+## 
+##              N Observed Expected (O-E)^2/E (O-E)^2/V
+## Light=High 960      240      269      3.19      9.15
+## Light=Low  960      266      237      3.63      9.15
+## 
+##  Chisq= 9.1  on 1 degrees of freedom, p= 0.002
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# \# Test Fleminga{-}Harringtona}
+\NormalTok{test\_light}\OtherTok{=}\FunctionTok{survfit}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(Time,Event)}\SpecialCharTok{\textasciitilde{}}\NormalTok{Light, }\AttributeTok{data=}\NormalTok{cleaned\_tree\_data, }\AttributeTok{conf.type=}\StringTok{"none"}\NormalTok{,}\AttributeTok{type=}\StringTok{"fleming{-}harrington"}\NormalTok{)}
+\NormalTok{t2}\OtherTok{=}\FunctionTok{ten}\NormalTok{(test\_light)}
+\FunctionTok{comp}\NormalTok{(t2,}\AttributeTok{p=}\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{,}\DecValTok{1}\NormalTok{,}\DecValTok{1}\NormalTok{,}\FloatTok{0.5}\NormalTok{,}\FloatTok{0.5}\NormalTok{),}\AttributeTok{q=}\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{,}\DecValTok{0}\NormalTok{,}\DecValTok{1}\NormalTok{,}\FloatTok{0.5}\NormalTok{,}\DecValTok{2}\NormalTok{)) }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                         Q        Var       Z pNorm
+## 1              2.9305e+01 1.0964e+02 2.79870     4
+## n              4.1781e+04 1.2510e+08 3.73546     1
+## sqrtN          1.1036e+03 1.1085e+05 3.31457     2
+## S1             3.0051e+01 5.7655e+01 3.95769    10
+## S2             3.0028e+01 5.7548e+01 3.95837     9
+## FH_p=0_q=1     1.3766e+00 1.5369e+00 1.11039     7
+## FH_p=1_q=0     2.7929e+01 8.7501e+01 2.98569     3
+## FH_p=1_q=1     1.2992e+00 1.1465e+00 1.21330     6
+## FH_p=0.5_q=0.5 5.7548e+00 1.0302e+01 1.79294     5
+## FH_p=0.5_q=2   7.6157e-02 2.5128e-02 0.48044     8
+##                   maxAbsZ        Var      Q pSupBr
+## 1              3.5813e+01 1.0964e+02 3.4202      3
+## n              4.6779e+04 1.2510e+08 4.1823     10
+## sqrtN          1.2839e+03 1.1085e+05 3.8563      1
+## S1             3.3349e+01 5.7655e+01 4.3920      9
+## S2             3.3322e+01 5.7548e+01 4.3925      8
+## FH_p=0_q=1     2.3117e+00 1.5369e+00 1.8647      6
+## FH_p=1_q=0     3.3501e+01 8.7501e+01 3.5814      2
+## FH_p=1_q=1     2.0999e+00 1.1465e+00 1.9612      5
+## FH_p=0.5_q=0.5 8.0376e+00 1.0302e+01 2.5042      4
+## FH_p=0.5_q=2   2.0051e-01 2.5128e-02 1.2649      7
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{b}\OtherTok{=}\FunctionTok{attr}\NormalTok{(t2,}\StringTok{"lrt"}\NormalTok{)}
+\NormalTok{c}\OtherTok{=}\FunctionTok{attr}\NormalTok{(t2,}\StringTok{"sup"}\NormalTok{)}
+\FunctionTok{cbind}\NormalTok{(b}\SpecialCharTok{$}\NormalTok{W,b}\SpecialCharTok{$}\NormalTok{pChisq,c}\SpecialCharTok{$}\NormalTok{pSupBr)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##       [,1]             [,2]                   [,3]                  
+##  [1,] "1"              "0.00513083700410955"  "0.00125146034654622" 
+##  [2,] "n"              "0.000187373674478186" "5.77129949402844e-05"
+##  [3,] "sqrtN"          "0.000917838514664315" "0.000230276458836554"
+##  [4,] "S1"             "7.56786726706649e-05" "2.24640502339835e-05"
+##  [5,] "S2"             "7.54643845911618e-05" "2.24107559494424e-05"
+##  [6,] "FH_p=0_q=1"     "0.266829414059418"    "0.124437407906168"   
+##  [7,] "FH_p=1_q=0"     "0.00282942520572549"  "0.000683454356081192"
+##  [8,] "FH_p=1_q=1"     "0.22501638077822"     "0.099721397424659"   
+##  [9,] "FH_p=0.5_q=0.5" "0.0729830002053152"   "0.0245479993369292"  
+## [10,] "FH_p=0.5_q=2"   "0.630916675125035"    "0.411507722423333"
+\end{verbatim}
+
+Interpretacja:
+
+Wyniki testów log-rank i Peto-Peto wskazały na istotne statystycznie
+różnice w przeżywalności między grupami (p \textless{} 0.05). Wyższy
+poziom światła poprawiał przeżywalność, co sugeruje, że dostępność
+światła jest kluczowym czynnikiem wpływającym na tolerancję na cień i
+ogólną przeżywalność siewek. Analiza wskazuje, że wyższy poziom światła
+istotnie zwiększa przeżywalność (p \textless{} 0.05). Dostępność światła
+odgrywa kluczową rolę w tolerancji na cień i przeżywalności siewek.
+
+\subsubsection{Microbe:}\label{microbe}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Krzywa przeżycia dla Microbe}
+\NormalTok{km\_microbe}\OtherTok{=}\FunctionTok{survfit}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(Time, Event) }\SpecialCharTok{\textasciitilde{}}\NormalTok{Microbe, }\AttributeTok{conf.type=}\StringTok{"log"}\NormalTok{, }\AttributeTok{data=}\NormalTok{cleaned\_tree\_data)}
+\FunctionTok{summary}\NormalTok{(km\_microbe)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Call: survfit(formula = Surv(Time, Event) ~ Microbe, data = cleaned_tree_data, 
+##     conf.type = "log")
+## 
+##                 Microbe=Combined 
+##  time n.risk n.event survival std.err lower 95% CI upper 95% CI
+##    18    480       2    0.996 0.00294        0.990        1.000
+##    21    478       2    0.992 0.00415        0.984        1.000
+##    22    356       2    0.986 0.00570        0.975        0.997
+##    23    354       2    0.981 0.00689        0.967        0.994
+##    24    352       2    0.975 0.00790        0.960        0.991
+##    26    350       2    0.969 0.00878        0.952        0.987
+##    27    348       5    0.955 0.01064        0.935        0.977
+##    28    343       3    0.947 0.01159        0.925        0.970
+##    29    340       2    0.942 0.01217        0.918        0.966
+##    30    338       3    0.933 0.01298        0.908        0.959
+##    31    335       2    0.928 0.01349        0.902        0.954
+##    32    333       1    0.925 0.01373        0.898        0.952
+##    33    332       3    0.916 0.01443        0.889        0.945
+##    34    329       2    0.911 0.01487        0.882        0.941
+##    35    327       4    0.900 0.01570        0.869        0.931
+##    36    323       3    0.891 0.01628        0.860        0.924
+##    37    320       1    0.889 0.01646        0.857        0.921
+##    38    319       2    0.883 0.01683        0.851        0.917
+##    40    317       3    0.875 0.01734        0.841        0.909
+##    41    314       2    0.869 0.01768        0.835        0.904
+##    42    312       1    0.866 0.01784        0.832        0.902
+##    43    191       1    0.862 0.01831        0.827        0.898
+##    44    190       2    0.853 0.01921        0.816        0.891
+##    46    188       2    0.844 0.02005        0.805        0.884
+##    47    186       1    0.839 0.02045        0.800        0.880
+##    48    185       1    0.835 0.02083        0.795        0.876
+##    53    184       1    0.830 0.02121        0.789        0.873
+##    55    183       2    0.821 0.02192        0.779        0.865
+##    56    181       1    0.816 0.02227        0.774        0.861
+##    63    180      77    0.467 0.03269        0.407        0.536
+## 
+##                 Microbe=Control 
+##  time n.risk n.event survival std.err lower 95% CI upper 95% CI
+##    17    480       1    0.998 0.00208        0.994        1.000
+##    18    479       2    0.994 0.00360        0.987        1.000
+##    20    477       1    0.992 0.00415        0.984        1.000
+##    22    356       1    0.989 0.00499        0.979        0.999
+##    26    355       1    0.986 0.00570        0.975        0.997
+##    32    354       1    0.983 0.00633        0.971        0.996
+##    33    353       2    0.978 0.00742        0.963        0.992
+##    34    351       1    0.975 0.00790        0.960        0.991
+##    36    350       1    0.972 0.00835        0.956        0.989
+##    37    349       1    0.969 0.00878        0.952        0.987
+##    47    228       1    0.965 0.00972        0.946        0.984
+##    52    227       2    0.957 0.01134        0.935        0.979
+##    54    225       1    0.952 0.01206        0.929        0.976
+##    57    224       1    0.948 0.01274        0.923        0.973
+##    63    223     103    0.510 0.03239        0.451        0.578
+## 
+##                 Microbe=Large 
+##  time n.risk n.event survival std.err lower 95% CI upper 95% CI
+##    17    480       2    0.996 0.00294        0.990        1.000
+##    18    478       2    0.992 0.00415        0.984        1.000
+##    20    476       1    0.990 0.00463        0.981        0.999
+##    21    475       1    0.988 0.00507        0.978        0.997
+##    22    354       2    0.982 0.00640        0.969        0.995
+##    23    352       2    0.976 0.00748        0.962        0.991
+##    24    350       4    0.965 0.00924        0.947        0.983
+##    28    346       1    0.962 0.00963        0.944        0.981
+##    29    345       1    0.960 0.01000        0.940        0.979
+##    30    344       2    0.954 0.01069        0.933        0.975
+##    31    342       3    0.946 0.01163        0.923        0.969
+##    32    339       2    0.940 0.01222        0.916        0.964
+##    33    337       1    0.937 0.01249        0.913        0.962
+##    34    336       2    0.932 0.01303        0.907        0.958
+##    36    334       3    0.923 0.01378        0.897        0.951
+##    37    331       1    0.921 0.01402        0.893        0.948
+##    39    330       2    0.915 0.01448        0.887        0.944
+##    40    328       2    0.909 0.01492        0.881        0.939
+##    41    326       1    0.907 0.01513        0.877        0.937
+##    42    325       1    0.904 0.01534        0.874        0.934
+##    46    204       1    0.899 0.01589        0.869        0.931
+##    49    203       1    0.895 0.01642        0.863        0.928
+##    56    202       1    0.891 0.01692        0.858        0.924
+##    58    201       1    0.886 0.01741        0.853        0.921
+##    59    200       1    0.882 0.01788        0.847        0.917
+##    63    199      79    0.532 0.03242        0.472        0.599
+## 
+##                 Microbe=Small 
+##  time n.risk n.event survival std.err lower 95% CI upper 95% CI
+##    15    480       2    0.996 0.00294        0.990        1.000
+##    17    478       1    0.994 0.00360        0.987        1.000
+##    18    477       1    0.992 0.00415        0.984        1.000
+##    19    476       2    0.988 0.00507        0.978        0.997
+##    20    474       3    0.981 0.00619        0.969        0.993
+##    21    471       2    0.977 0.00683        0.964        0.991
+##    22    349       2    0.971 0.00786        0.956        0.987
+##    23    347       3    0.963 0.00916        0.945        0.981
+##    24    344       4    0.952 0.01063        0.931        0.973
+##    25    340       1    0.949 0.01096        0.928        0.971
+##    27    339       2    0.943 0.01159        0.921        0.966
+##    28    337       3    0.935 0.01246        0.911        0.960
+##    29    334       4    0.924 0.01351        0.898        0.951
+##    30    330       2    0.918 0.01400        0.891        0.946
+##    31    328       2    0.913 0.01446        0.885        0.941
+##    32    326       2    0.907 0.01490        0.878        0.937
+##    33    324       3    0.899 0.01553        0.869        0.930
+##    34    321       5    0.885 0.01651        0.853        0.918
+##    35    316       4    0.873 0.01722        0.840        0.908
+##    36    312       4    0.862 0.01789        0.828        0.898
+##    37    308       3    0.854 0.01836        0.819        0.891
+##    38    305       1    0.851 0.01851        0.816        0.888
+##    39    304       1    0.848 0.01866        0.813        0.886
+##    40    303       2    0.843 0.01895        0.806        0.881
+##    41    301       1    0.840 0.01909        0.803        0.878
+##    42    300       1    0.837 0.01924        0.800        0.876
+##    43    179       1    0.832 0.01969        0.795        0.872
+##    44    178       1    0.828 0.02013        0.789        0.868
+##    45    177       2    0.818 0.02096        0.778        0.861
+##    46    175       2    0.809 0.02174        0.768        0.853
+##    47    173       2    0.800 0.02247        0.757        0.845
+##    48    171       1    0.795 0.02282        0.752        0.841
+##    49    170       1    0.790 0.02316        0.746        0.837
+##    51    169       2    0.781 0.02381        0.736        0.829
+##    53    167       1    0.776 0.02412        0.730        0.825
+##    63    166      55    0.519 0.03263        0.459        0.587
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(km\_microbe, }\AttributeTok{col=}\FunctionTok{c}\NormalTok{(}\StringTok{"red"}\NormalTok{,}\StringTok{"green"}\NormalTok{, }\StringTok{"orange"}\NormalTok{, }\StringTok{"blue"}\NormalTok{))}
+\FunctionTok{legend}\NormalTok{(}\DecValTok{50}\NormalTok{,}\FloatTok{0.4}\NormalTok{,}\FunctionTok{c}\NormalTok{(}\StringTok{"Control"}\NormalTok{,}\StringTok{"Large"}\NormalTok{, }\StringTok{"Combined"}\NormalTok{, }\StringTok{"Small"}\NormalTok{),}\AttributeTok{lty=}\DecValTok{1}\NormalTok{, }\AttributeTok{col=}\FunctionTok{c}\NormalTok{(}\StringTok{"green"}\NormalTok{,}\StringTok{"orange"}\NormalTok{, }\StringTok{"red"}\NormalTok{, }\StringTok{"blue"}\NormalTok{),}\AttributeTok{bty=}\StringTok{"n"}\NormalTok{,}\AttributeTok{cex=}\FloatTok{0.8}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{AHZ_projekt---siewki_files/figure-latex/unnamed-chunk-13-1.pdf}
+Interpretacja:
+
+Estymator wyznaczony dla zmiennej Microbe, pozwala porównać przypadki z
+podziałem na grupy według rodzaju mikrobiologicznego filtratu.
+Najmniejszą szansą przeżycia charakteryzują się siewki rosnące w
+warunkach Small, Control zaś charakteryzuje się największym
+prawdopodobieństwem przetrwania. Przykładowe prawdopodobieństwo
+przetrwania do 40 dnia eksperymentu dla warunków Small wynosi 84.3\%,
+dla Combined 87.5\%, dla Large 90.9\%, a dla Control 93.3\%. Różnice
+pomiędzy grupami obserwujemy od początku eksperymentu - okolic 20 dnia,
+do samego końca trwania eksperymentu i są one bardziej widoczne w
+późniejszych dniach eksperymentu.
+
+\paragraph{Testy istotności statystycznej
+zmiennej;}\label{testy-istotnoux15bci-statystycznej-zmiennej-2}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Test log{-}rank i test Peto{-}Peto}
+\NormalTok{test }\OtherTok{=} \FunctionTok{survdiff}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(Time, Event) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Microbe, }\AttributeTok{rho =} \DecValTok{1}\NormalTok{, }\AttributeTok{data =}\NormalTok{ cleaned\_tree\_data) }\CommentTok{\# Test Peto{-}Peto}
+\NormalTok{test}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Call:
+## survdiff(formula = Surv(Time, Event) ~ Microbe, data = cleaned_tree_data, 
+##     rho = 1)
+## 
+##                    N Observed Expected (O-E)^2/E (O-E)^2/V
+## Microbe=Combined 480      122      107      2.01      3.87
+## Microbe=Control  480      104      126      3.68      7.61
+## Microbe=Large    480      106      115      0.68      1.35
+## Microbe=Small    480      117      101      2.42      4.56
+## 
+##  Chisq= 13  on 3 degrees of freedom, p= 0.005
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{test }\OtherTok{=} \FunctionTok{survdiff}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(Time, Event) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Microbe, }\AttributeTok{rho =} \DecValTok{0}\NormalTok{, }\AttributeTok{data =}\NormalTok{ cleaned\_tree\_data) }\CommentTok{\# Test log{-}rank}
+\NormalTok{test}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Call:
+## survdiff(formula = Surv(Time, Event) ~ Microbe, data = cleaned_tree_data, 
+##     rho = 0)
+## 
+##                    N Observed Expected (O-E)^2/E (O-E)^2/V
+## Microbe=Combined 480      137      121     2.177      3.82
+## Microbe=Control  480      120      142     3.380      6.36
+## Microbe=Large    480      120      130     0.742      1.34
+## Microbe=Small    480      129      114     2.116      3.63
+## 
+##  Chisq= 11.3  on 3 degrees of freedom, p= 0.01
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Test Fleminga{-}Harringtona}
+\NormalTok{test\_microbe }\OtherTok{=} \FunctionTok{survfit}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(Time, Event) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Microbe, }\AttributeTok{data =}\NormalTok{ cleaned\_tree\_data, }\AttributeTok{conf.type =} \StringTok{"none"}\NormalTok{, }\AttributeTok{type =} \StringTok{"fleming{-}harrington"}\NormalTok{)}
+\NormalTok{t2 }\OtherTok{=} \FunctionTok{ten}\NormalTok{(test\_microbe)}
+\FunctionTok{comp}\NormalTok{(t2, }\AttributeTok{p =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{, }\FloatTok{0.5}\NormalTok{, }\FloatTok{0.5}\NormalTok{), }\AttributeTok{q =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\FloatTok{0.5}\NormalTok{, }\DecValTok{2}\NormalTok{)) }\CommentTok{\# Różne wagi Fleminga{-}Harringtona}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                  chiSq df pChisq
+## 1              11.3178  3      4
+## n              20.5321  3      1
+## sqrtN          16.0489  3      2
+## S1             23.8906  3     10
+## S2             23.8995  3      9
+## FH_p=0_q=1      2.8863  3      7
+## FH_p=1_q=0     12.9911  3      3
+## FH_p=1_q=1      3.1458  3      6
+## FH_p=0.5_q=0.5  5.4799  3      5
+## FH_p=0.5_q=2    2.6034  3      8
+## $tft
+##                         Q        Var       Z pNorm
+## 1              6.9833e+01 4.8189e+02 3.18115     3
+## n              9.7038e+04 5.8864e+08 3.99960    10
+## sqrtN          2.6051e+03 5.0438e+05 3.66818     1
+## S1             7.2387e+01 2.7309e+02 4.38038     9
+## S2             7.2332e+01 2.7259e+02 4.38100     8
+## FH_p=0_q=1     3.2937e+00 6.2796e+00 1.31438     6
+## FH_p=1_q=0     6.6539e+01 3.8917e+02 3.37290     2
+## FH_p=1_q=1     3.1707e+00 4.7043e+00 1.46187     5
+## FH_p=0.5_q=0.5 1.4721e+01 4.3219e+01 2.23919     4
+## FH_p=0.5_q=2   1.2661e-01 1.0061e-01 0.39918     7
+## 
+## $scores
+## [1] 1 2 3 4
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{b }\OtherTok{=} \FunctionTok{attr}\NormalTok{(t2, }\StringTok{"lrt"}\NormalTok{)}
+\NormalTok{c }\OtherTok{=} \FunctionTok{attr}\NormalTok{(t2, }\StringTok{"tft"}\NormalTok{)}
+\FunctionTok{cbind}\NormalTok{(b}\SpecialCharTok{$}\NormalTok{W, b}\SpecialCharTok{$}\NormalTok{pChisq, c}\SpecialCharTok{$}\NormalTok{tft}\SpecialCharTok{$}\NormalTok{pNorm)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##       [,1]             [,2]                   [,3]                  
+##  [1,] "1"              "0.0101258070781545"   "0.001466931281773"   
+##  [2,] "n"              "0.000131657944366537" "6.34487939468187e-05"
+##  [3,] "sqrtN"          "0.00110811706506242"  "0.000244281995397833"
+##  [4,] "S1"             "2.6328223155514e-05"  "1.18470284842243e-05"
+##  [5,] "S2"             "2.62158950086189e-05" "1.18136052431606e-05"
+##  [6,] "FH_p=0_q=1"     "0.40949324576517"     "0.188717300895691"   
+##  [7,] "FH_p=1_q=0"     "0.00465588532510797"  "0.000743798244208005"
+##  [8,] "FH_p=1_q=1"     "0.369680820012884"    "0.143776381157859"   
+##  [9,] "FH_p=0.5_q=0.5" "0.139847678137222"    "0.0251436597174071"  
+## [10,] "FH_p=0.5_q=2"   "0.456888494687794"    "0.689762880792321"
+\end{verbatim}
+
+Interpretacja: Wyniki testów log-rank i Peto-Peto wskazują, że
+mikroorganizmy mają istotny wpływ na przeżywalność (p \textless{} 0.05).
+Obecność dużych i złożonych mikroorganizmów najbardziej zwiększa szanse
+przeżycia.
+
+\subsubsection{Bench:}\label{bench}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Krzywa przeżycia dla Bench}
+\NormalTok{km\_bench }\OtherTok{=} \FunctionTok{survfit}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(Time, Event) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Bench, }\AttributeTok{conf.type =} \StringTok{"log"}\NormalTok{, }\AttributeTok{data =}\NormalTok{ cleaned\_tree\_data)}
+\FunctionTok{summary}\NormalTok{(km\_bench)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Call: survfit(formula = Surv(Time, Event) ~ Bench, data = cleaned_tree_data, 
+##     conf.type = "log")
+## 
+##                 Bench=1 
+##  time n.risk n.event survival std.err lower 95% CI upper 95% CI
+##    15    320       1    0.997 0.00312        0.991        1.000
+##    18    319       1    0.994 0.00441        0.985        1.000
+##    19    318       1    0.991 0.00539        0.980        1.000
+##    21    317       1    0.987 0.00621        0.975        1.000
+##    22    226       3    0.974 0.00970        0.956        0.994
+##    23    223       1    0.970 0.01059        0.949        0.991
+##    24    222       2    0.961 0.01217        0.938        0.985
+##    27    220       3    0.948 0.01416        0.921        0.976
+##    28    217       1    0.944 0.01476        0.915        0.973
+##    29    216       2    0.935 0.01586        0.904        0.967
+##    30    214       1    0.931 0.01638        0.899        0.963
+##    32    213       1    0.926 0.01687        0.894        0.960
+##    33    212       2    0.918 0.01781        0.883        0.953
+##    34    210       2    0.909 0.01868        0.873        0.946
+##    37    208       2    0.900 0.01950        0.863        0.939
+##    38    206       1    0.896 0.01989        0.858        0.936
+##    40    205       3    0.883 0.02099        0.842        0.925
+##    44    112       1    0.875 0.02223        0.832        0.919
+##    46    111       1    0.867 0.02338        0.822        0.914
+##    49    110       1    0.859 0.02446        0.812        0.908
+##    63    109      36    0.575 0.04202        0.499        0.664
+## 
+##                 Bench=2 
+##  time n.risk n.event survival std.err lower 95% CI upper 95% CI
+##    15    320       1    0.997 0.00312        0.991        1.000
+##    17    319       1    0.994 0.00441        0.985        1.000
+##    18    318       3    0.984 0.00693        0.971        0.998
+##    19    315       1    0.981 0.00758        0.967        0.996
+##    20    314       1    0.978 0.00818        0.962        0.994
+##    21    313       1    0.975 0.00873        0.958        0.992
+##    23    224       2    0.966 0.01060        0.946        0.987
+##    24    222       2    0.958 0.01216        0.934        0.982
+##    27    220       1    0.953 0.01286        0.928        0.979
+##    28    219       1    0.949 0.01352        0.923        0.976
+##    29    218       1    0.945 0.01414        0.917        0.973
+##    30    217       3    0.931 0.01583        0.901        0.963
+##    31    214       4    0.914 0.01777        0.880        0.950
+##    32    210       1    0.910 0.01821        0.875        0.946
+##    34    209       3    0.897 0.01944        0.859        0.936
+##    35    206       1    0.892 0.01983        0.854        0.932
+##    36    205       4    0.875 0.02127        0.834        0.918
+##    39    201       1    0.871 0.02160        0.829        0.914
+##    40    200       2    0.862 0.02225        0.819        0.907
+##    41    198       1    0.857 0.02256        0.814        0.903
+##    42    197       3    0.844 0.02344        0.800        0.892
+##    43    123       2    0.831 0.02499        0.783        0.881
+##    44    121       1    0.824 0.02571        0.775        0.876
+##    45    120       1    0.817 0.02639        0.767        0.870
+##    46    119       2    0.803 0.02768        0.751        0.859
+##    47    117       3    0.783 0.02941        0.727        0.842
+##    48    114       1    0.776 0.02994        0.719        0.837
+##    53    113       1    0.769 0.03046        0.711        0.831
+##    55    112       1    0.762 0.03095        0.704        0.825
+##    59    111       1    0.755 0.03142        0.696        0.819
+##    63    110      47    0.433 0.03991        0.361        0.518
+## 
+##                 Bench=3 
+##  time n.risk n.event survival std.err lower 95% CI upper 95% CI
+##    17    320       1    0.997 0.00312        0.991        1.000
+##    18    319       2    0.991 0.00539        0.980        1.000
+##    21    317       2    0.984 0.00693        0.971        0.998
+##    22    253       2    0.977 0.00879        0.960        0.994
+##    24    251       4    0.961 0.01160        0.939        0.984
+##    25    247       1    0.957 0.01219        0.934        0.981
+##    26    246       1    0.953 0.01274        0.929        0.979
+##    27    245       3    0.942 0.01426        0.914        0.970
+##    28    242       3    0.930 0.01559        0.900        0.961
+##    29    239       1    0.926 0.01600        0.895        0.958
+##    31    238       2    0.918 0.01679        0.886        0.952
+##    32    236       1    0.914 0.01716        0.881        0.949
+##    33    235       2    0.907 0.01788        0.872        0.942
+##    34    233       2    0.899 0.01855        0.863        0.936
+##    35    231       4    0.883 0.01980        0.845        0.923
+##    36    227       3    0.872 0.02065        0.832        0.913
+##    37    224       1    0.868 0.02092        0.828        0.910
+##    38    223       1    0.864 0.02118        0.823        0.906
+##    39    222       2    0.856 0.02170        0.814        0.900
+##    40    220       1    0.852 0.02194        0.810        0.896
+##    41    219       1    0.848 0.02219        0.806        0.893
+##    48    139       1    0.842 0.02285        0.798        0.888
+##    51    138       1    0.836 0.02349        0.791        0.883
+##    52    137       2    0.824 0.02468        0.777        0.874
+##    53    135       1    0.818 0.02524        0.770        0.869
+##    56    134       1    0.812 0.02578        0.763        0.864
+##    57    133       1    0.805 0.02630        0.756        0.859
+##    63    132      54    0.476 0.03781        0.407        0.556
+## 
+##                 Bench=4 
+##  time n.risk n.event survival std.err lower 95% CI upper 95% CI
+##    23    231       2    0.991 0.00610        0.979        1.000
+##    29    229       1    0.987 0.00745        0.973        1.000
+##    30    228       1    0.983 0.00858        0.966        1.000
+##    33    227       3    0.970 0.01128        0.948        0.992
+##    35    224       1    0.965 0.01203        0.942        0.989
+##    36    223       2    0.957 0.01339        0.931        0.983
+##    37    221       1    0.952 0.01401        0.925        0.980
+##    45    132       1    0.945 0.01565        0.915        0.976
+##    46    131       1    0.938 0.01712        0.905        0.972
+##    47    130       1    0.931 0.01844        0.895        0.968
+##    54    129       1    0.924 0.01966        0.886        0.963
+##    63    128      49    0.570 0.04149        0.494        0.657
+## 
+##                 Bench=5 
+##  time n.risk n.event survival std.err lower 95% CI upper 95% CI
+##    17    320       1    0.997 0.00312        0.991        1.000
+##    20    319       3    0.987 0.00621        0.975        1.000
+##    21    316       1    0.984 0.00693        0.971        0.998
+##    22    228       1    0.980 0.00814        0.964        0.996
+##    23    227       2    0.971 0.01010        0.952        0.991
+##    24    225       1    0.967 0.01094        0.946        0.989
+##    26    224       1    0.963 0.01171        0.940        0.986
+##    28    223       2    0.954 0.01310        0.929        0.980
+##    30    221       1    0.950 0.01373        0.923        0.977
+##    31    220       1    0.946 0.01433        0.918        0.974
+##    32    219       3    0.933 0.01597        0.902        0.964
+##    35    216       1    0.928 0.01647        0.897        0.961
+##    37    215       1    0.924 0.01695        0.891        0.958
+##    40    214       1    0.920 0.01741        0.886        0.954
+##    41    213       1    0.915 0.01786        0.881        0.951
+##    44    139       1    0.909 0.01890        0.872        0.947
+##    51    138       1    0.902 0.01988        0.864        0.942
+##    55    137       1    0.896 0.02080        0.856        0.937
+##    63    136      62    0.487 0.03989        0.415        0.572
+## 
+##                 Bench=6 
+##  time n.risk n.event survival std.err lower 95% CI upper 95% CI
+##    17    320       1    0.997 0.00312        0.991        1.000
+##    18    319       1    0.994 0.00441        0.985        1.000
+##    20    318       1    0.991 0.00539        0.980        1.000
+##    22    253       1    0.987 0.00664        0.974        1.000
+##    24    252       1    0.983 0.00768        0.968        0.998
+##    26    251       1    0.979 0.00859        0.962        0.996
+##    29    250       2    0.971 0.01015        0.951        0.991
+##    30    248       1    0.967 0.01084        0.946        0.989
+##    33    247       2    0.959 0.01208        0.936        0.983
+##    34    245       3    0.948 0.01371        0.921        0.975
+##    35    242       1    0.944 0.01420        0.916        0.972
+##    36    241       2    0.936 0.01512        0.907        0.966
+##    37    239       1    0.932 0.01556        0.902        0.963
+##    38    238       1    0.928 0.01598        0.897        0.960
+##    41    237       1    0.924 0.01638        0.893        0.957
+##    46    157       1    0.918 0.01730        0.885        0.953
+##    49    156       1    0.912 0.01817        0.877        0.949
+##    56    155       1    0.906 0.01898        0.870        0.944
+##    58    154       1    0.901 0.01975        0.863        0.940
+##    63    153      66    0.512 0.03776        0.443        0.592
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(km\_bench, }\AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"red"}\NormalTok{, }\StringTok{"green"}\NormalTok{, }\StringTok{"orange"}\NormalTok{, }\StringTok{"blue"}\NormalTok{, }\StringTok{"black"}\NormalTok{, }\StringTok{"brown"}\NormalTok{))}
+\FunctionTok{legend}\NormalTok{(}\DecValTok{50}\NormalTok{, }\FloatTok{0.4}\NormalTok{, }\FunctionTok{c}\NormalTok{(}\StringTok{"1"}\NormalTok{, }\StringTok{"2"}\NormalTok{, }\StringTok{"3"}\NormalTok{, }\StringTok{"4"}\NormalTok{, }\StringTok{"5"}\NormalTok{, }\StringTok{"6"}\NormalTok{), }\AttributeTok{lty =} \DecValTok{1}\NormalTok{, }
+       \AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"red"}\NormalTok{, }\StringTok{"green"}\NormalTok{, }\StringTok{"orange"}\NormalTok{, }\StringTok{"blue"}\NormalTok{, }\StringTok{"black"}\NormalTok{, }\StringTok{"brown"}\NormalTok{), }\AttributeTok{bty =} \StringTok{"n"}\NormalTok{, }\AttributeTok{cex =} \FloatTok{0.8}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{AHZ_projekt---siewki_files/figure-latex/unnamed-chunk-15-1.pdf}
+Interpretacja:
+
+Estymator wyznaczony dla zmiennej Bench, pozwala porównać przypadki z
+podziałem na grupy według stanowiska (Bench). Najmniejszą szansą
+przeżycia charakteryzują się siewki ze stanowisk 2 i 3, zaś stanowisko 1
+charakteryzuje się największym prawdopodobieństwem przetrwania.
+Przykładowe prawdopodobieństwo przetrwania do 40 dnia eksperymentu
+wynosi dla stanowiska 1: 88.3\%, dla stanowiska 2: 86.2\%, dla
+stanowiska 3: 85.6\%, dla stanowiska 4: 90.4\%, dla stanowiska 5:
+92.0\%, a dla stanowiska 6: 91.8\%. Różnice pomiędzy grupami są widoczne
+od początku eksperymentu i utrzymują się na podobnym poziomie aż do
+końca trwania eksperymentu, przy czym stanowiska 2 i 3 wykazują wyraźnie
+niższe prawdopodobieństwo przetrwania w porównaniu z innymi
+stanowiskami.
+
+Testy istotności wykazują, że lokalizacja wpływa na przeżywalność (p
+\textless{} 0.05). Różnice te wynikają jednak z różnych poziomów
+naświetlenia ławek (3 ławki w ekspozycji na większą ilość światła, 3 na
+mniejszą). Z tego względu - z punktu widzenia merytorycznego -- zmienna
+ta zostaje pominięta w dalszych rozważaniach.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Test log{-}rank i test Peto{-}Peto}
+\NormalTok{test }\OtherTok{=} \FunctionTok{survdiff}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(Time, Event) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Bench, }\AttributeTok{rho =} \DecValTok{1}\NormalTok{, }\AttributeTok{data =}\NormalTok{ cleaned\_tree\_data) }\CommentTok{\# Test Peto{-}Peto}
+\NormalTok{test}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Call:
+## survdiff(formula = Surv(Time, Event) ~ Bench, data = cleaned_tree_data, 
+##     rho = 1)
+## 
+##           N Observed Expected (O-E)^2/E (O-E)^2/V
+## Bench=1 320     60.2     66.3    0.5517    0.9417
+## Bench=2 320     87.8     66.7    6.6723   11.4107
+## Bench=3 320     90.3     77.5    2.1430    3.8098
+## Bench=4 320     55.8     74.9    4.8286    8.5328
+## Bench=5 320     75.9     77.3    0.0269    0.0482
+## Bench=6 320     78.9     86.4    0.6465    1.1929
+## 
+##  Chisq= 21.8  on 5 degrees of freedom, p= 6e-04
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{test }\OtherTok{=} \FunctionTok{survdiff}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(Time, Event) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Bench, }\AttributeTok{rho =} \DecValTok{0}\NormalTok{, }\AttributeTok{data =}\NormalTok{ cleaned\_tree\_data) }\CommentTok{\# Test log{-}rank}
+\NormalTok{test}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Call:
+## survdiff(formula = Surv(Time, Event) ~ Bench, data = cleaned_tree_data, 
+##     rho = 0)
+## 
+##           N Observed Expected (O-E)^2/E (O-E)^2/V
+## Bench=1 320       67     74.5    0.7494    1.1683
+## Bench=2 320       98     75.0    7.0879   11.0677
+## Bench=3 320      101     87.3    2.1592    3.4979
+## Bench=4 320       64     84.4    4.9167    7.9165
+## Bench=5 320       86     87.3    0.0192    0.0314
+## Bench=6 320       90     97.6    0.5983    1.0037
+## 
+##  Chisq= 20.7  on 5 degrees of freedom, p= 9e-04
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Test Fleminga{-}Harringtona}
+\NormalTok{test\_bench }\OtherTok{=} \FunctionTok{survfit}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(Time, Event) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Bench, }\AttributeTok{data =}\NormalTok{ cleaned\_tree\_data, }\AttributeTok{conf.type =} \StringTok{"none"}\NormalTok{, }\AttributeTok{type =} \StringTok{"fleming{-}harrington"}\NormalTok{)}
+\NormalTok{t2 }\OtherTok{=} \FunctionTok{ten}\NormalTok{(test\_bench)}
+\FunctionTok{comp}\NormalTok{(t2, }\AttributeTok{p =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{, }\FloatTok{0.5}\NormalTok{, }\FloatTok{0.5}\NormalTok{), }\AttributeTok{q =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\FloatTok{0.5}\NormalTok{, }\DecValTok{2}\NormalTok{)) }\CommentTok{\# Różne wagi Fleminga{-}Harringtona}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                  chiSq df pChisq
+## 1              20.7313  5      3
+## n              26.0167  5     10
+## sqrtN          23.7935  5      1
+## S1             28.2660  5      9
+## S2             28.2690  5      8
+## FH_p=0_q=1     11.4667  5      6
+## FH_p=1_q=0     21.7600  5      2
+## FH_p=1_q=1     11.9510  5      5
+## FH_p=0.5_q=0.5 14.7487  5      4
+## FH_p=0.5_q=2    8.8251  5      7
+## $tft
+##                          Q         Var        Z pNorm
+## 1               5.3994e+01  1.0966e+03  1.63054     6
+## n               8.7521e+04  1.3514e+09  2.38081     3
+## sqrtN           2.1948e+03  1.1528e+06  2.04413     4
+## S1              6.5130e+01  6.2538e+02  2.60442     2
+## S2              6.5085e+01  6.2425e+02  2.60495     1
+## FH_p=0_q=1      6.7562e-01  1.4168e+01  0.17949    10
+## FH_p=1_q=0      5.3319e+01  8.8686e+02  1.79040     5
+## FH_p=1_q=1      8.8335e-01  1.0618e+01  0.27110     9
+## FH_p=0.5_q=0.5  7.6405e+00  9.7763e+01  0.77274     7
+## FH_p=0.5_q=2   -1.8051e-01  2.2665e-01 -0.37917     8
+## 
+## $scores
+## [1] 1 2 3 4 5 6
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{b }\OtherTok{=} \FunctionTok{attr}\NormalTok{(t2, }\StringTok{"lrt"}\NormalTok{)}
+\NormalTok{c }\OtherTok{=} \FunctionTok{attr}\NormalTok{(t2, }\StringTok{"tft"}\NormalTok{)}
+\FunctionTok{cbind}\NormalTok{(b}\SpecialCharTok{$}\NormalTok{W, b}\SpecialCharTok{$}\NormalTok{pChisq, c}\SpecialCharTok{$}\NormalTok{tft}\SpecialCharTok{$}\NormalTok{pNorm)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##       [,1]             [,2]                   [,3]                 
+##  [1,] "1"              "0.000910404706174539" "0.102987608063565"  
+##  [2,] "n"              "8.85725132706572e-05" "0.0172745747482159" 
+##  [3,] "sqrtN"          "0.000237877725456692" "0.0409409121203805" 
+##  [4,] "S1"             "3.22896600721823e-05" "0.00920301183547445"
+##  [5,] "S2"             "3.22464187743066e-05" "0.00918866143937747"
+##  [6,] "FH_p=0_q=1"     "0.0428721840905959"   "0.857552090209998"  
+##  [7,] "FH_p=1_q=0"     "0.000581556328600352" "0.073389551709145"  
+##  [8,] "FH_p=1_q=1"     "0.0354651174096735"   "0.786317139107151"  
+##  [9,] "FH_p=0.5_q=0.5" "0.0114917577863602"   "0.439675041566594"  
+## [10,] "FH_p=0.5_q=2"   "0.116247177697424"    "0.704565176364336"
+\end{verbatim}
+
+Testy istotności wykazują, że lokalizacja wpływa na przeżywalność (p
+\textless{} 0.05). Różnice te mogą wynikać z warunków środowiskowych
+specyficznych dla poszczególnych lokalizacji.
+
+\subsubsection{Zmienne ilościowe:}\label{zmienne-iloux15bciowe-1}
+
+\paragraph{Podział na kwartyle i liczbności poszczególnych
+grup.}\label{podziaux142-na-kwartyle-i-liczbnoux15bci-poszczeguxf3lnych-grup.}
+
+Zmienne podzielono na kwartyle.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Dodawanie kolumn z kwartylami dla każdej zmiennej}
+\NormalTok{cleaned\_tree\_data}\SpecialCharTok{$}\NormalTok{AMF\_Imp\_quartiles }\OtherTok{\textless{}{-}} \FunctionTok{cut}\NormalTok{(}
+\NormalTok{  cleaned\_tree\_data}\SpecialCharTok{$}\NormalTok{AMF\_Imp,}
+  \AttributeTok{breaks =} \FunctionTok{quantile}\NormalTok{(cleaned\_tree\_data}\SpecialCharTok{$}\NormalTok{AMF\_Imp, }\AttributeTok{probs =} \FunctionTok{seq}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\FloatTok{0.25}\NormalTok{), }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+  \AttributeTok{include.lowest =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Q1"}\NormalTok{, }\StringTok{"Q2"}\NormalTok{, }\StringTok{"Q3"}\NormalTok{, }\StringTok{"Q4"}\NormalTok{)}
+\NormalTok{)}
+
+\NormalTok{cleaned\_tree\_data}\SpecialCharTok{$}\NormalTok{PHN\_Imp\_quartiles }\OtherTok{\textless{}{-}} \FunctionTok{cut}\NormalTok{(}
+\NormalTok{  cleaned\_tree\_data}\SpecialCharTok{$}\NormalTok{PHN\_Imp,}
+  \AttributeTok{breaks =} \FunctionTok{quantile}\NormalTok{(cleaned\_tree\_data}\SpecialCharTok{$}\NormalTok{PHN\_Imp, }\AttributeTok{probs =} \FunctionTok{seq}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\FloatTok{0.25}\NormalTok{), }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+  \AttributeTok{include.lowest =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Q1"}\NormalTok{, }\StringTok{"Q2"}\NormalTok{, }\StringTok{"Q3"}\NormalTok{, }\StringTok{"Q4"}\NormalTok{)}
+\NormalTok{)}
+
+\NormalTok{cleaned\_tree\_data}\SpecialCharTok{$}\NormalTok{NSC\_Imp\_quartiles }\OtherTok{\textless{}{-}} \FunctionTok{cut}\NormalTok{(}
+\NormalTok{  cleaned\_tree\_data}\SpecialCharTok{$}\NormalTok{NSC\_Imp,}
+  \AttributeTok{breaks =} \FunctionTok{quantile}\NormalTok{(cleaned\_tree\_data}\SpecialCharTok{$}\NormalTok{NSC\_Imp, }\AttributeTok{probs =} \FunctionTok{seq}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\FloatTok{0.25}\NormalTok{), }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+  \AttributeTok{include.lowest =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Q1"}\NormalTok{, }\StringTok{"Q2"}\NormalTok{, }\StringTok{"Q3"}\NormalTok{, }\StringTok{"Q4"}\NormalTok{)}
+\NormalTok{)}
+
+\NormalTok{cleaned\_tree\_data}\SpecialCharTok{$}\NormalTok{LIG\_Imp\_quartiles }\OtherTok{\textless{}{-}} \FunctionTok{cut}\NormalTok{(}
+\NormalTok{  cleaned\_tree\_data}\SpecialCharTok{$}\NormalTok{LIG\_Imp,}
+  \AttributeTok{breaks =} \FunctionTok{quantile}\NormalTok{(cleaned\_tree\_data}\SpecialCharTok{$}\NormalTok{LIG\_Imp, }\AttributeTok{probs =} \FunctionTok{seq}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\FloatTok{0.25}\NormalTok{), }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+  \AttributeTok{include.lowest =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Q1"}\NormalTok{, }\StringTok{"Q2"}\NormalTok{, }\StringTok{"Q3"}\NormalTok{, }\StringTok{"Q4"}\NormalTok{)}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+I sprawdzono liczebność każdej z ćwiartek pod kątem występowania 0 i 1
+zmiennej Event:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Lista zmiennych kwartylowych}
+\NormalTok{quartile\_vars }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"AMF\_Imp\_quartiles"}\NormalTok{, }\StringTok{"PHN\_Imp\_quartiles"}\NormalTok{, }\StringTok{"NSC\_Imp\_quartiles"}\NormalTok{, }\StringTok{"LIG\_Imp\_quartiles"}\NormalTok{)}
+
+\CommentTok{\# Iteracja przez zmienne kwartylowe}
+\ControlFlowTok{for}\NormalTok{ (var }\ControlFlowTok{in}\NormalTok{ quartile\_vars) \{}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{Analiza dla zmiennej:"}\NormalTok{, var, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+  
+  \CommentTok{\# Tabela zliczeń dla każdej ćwiartki i wartości zmiennej Event}
+\NormalTok{  counts }\OtherTok{\textless{}{-}} \FunctionTok{table}\NormalTok{(cleaned\_tree\_data[[var]], cleaned\_tree\_data}\SpecialCharTok{$}\NormalTok{Event)}
+  
+  \CommentTok{\# Wyświetlenie tabeli}
+  \FunctionTok{print}\NormalTok{(counts)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Wnioskujemy, że każda z grup ma na tyle liczną grupę reprezentantów 0 i
+1, że nie ma sensu łączyć poszczególnych ćwiartek.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Lista zmiennych ilościowych i ich zakresów}
+\NormalTok{vars }\OtherTok{\textless{}{-}} \FunctionTok{list}\NormalTok{(}
+  \AttributeTok{AMF\_Imp =}\NormalTok{ cleaned\_tree\_data}\SpecialCharTok{$}\NormalTok{AMF\_Imp\_quartiles\_ranges,}
+  \AttributeTok{PHN\_Imp =}\NormalTok{ cleaned\_tree\_data}\SpecialCharTok{$}\NormalTok{PHN\_Imp\_quartiles\_ranges,}
+  \AttributeTok{NSC\_Imp =}\NormalTok{ cleaned\_tree\_data}\SpecialCharTok{$}\NormalTok{NSC\_Imp\_quartiles\_ranges,}
+  \AttributeTok{LIG\_Imp =}\NormalTok{ cleaned\_tree\_data}\SpecialCharTok{$}\NormalTok{LIG\_Imp\_quartiles\_ranges}
+\NormalTok{)}
+\FunctionTok{names}\NormalTok{(cleaned\_tree\_data)  }\CommentTok{\# Wyświetlenie nazw kolumn}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##  [1] "Species"           "Light"             "Microbe"          
+##  [4] "Bench"             "Time"              "Event"            
+##  [7] "AMF_Imp"           "PHN_Imp"           "NSC_Imp"          
+## [10] "LIG_Imp"           "AMF_Imp_quartiles" "PHN_Imp_quartiles"
+## [13] "NSC_Imp_quartiles" "LIG_Imp_quartiles"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Pętla dla każdej zmiennej}
+\ControlFlowTok{for}\NormalTok{ (var }\ControlFlowTok{in} \FunctionTok{names}\NormalTok{(vars)) \{}
+\NormalTok{  var\_quartiles }\OtherTok{\textless{}{-}} \FunctionTok{paste0}\NormalTok{(var, }\StringTok{"\_quartiles"}\NormalTok{)}
+\NormalTok{  var\_ranges }\OtherTok{\textless{}{-}}\NormalTok{ vars[[var]]}
+  
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{Analiza dla zmiennej:"}\NormalTok{, var, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+  
+  \CommentTok{\# Krzywa przeżycia}
+\NormalTok{  km\_var }\OtherTok{\textless{}{-}} \FunctionTok{survfit}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(Time, Event) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ cleaned\_tree\_data[[var\_quartiles]], }\AttributeTok{conf.type =} \StringTok{"log"}\NormalTok{, }\AttributeTok{data =}\NormalTok{ cleaned\_tree\_data)}
+  \FunctionTok{summary}\NormalTok{(km\_var)}
+  
+  \CommentTok{\# Wykres krzywej przeżycia z tytułem i opisem}
+  \FunctionTok{plot}\NormalTok{(km\_var, }\AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"red"}\NormalTok{, }\StringTok{"green"}\NormalTok{, }\StringTok{"orange"}\NormalTok{, }\StringTok{"blue"}\NormalTok{), }\AttributeTok{main =} \FunctionTok{paste}\NormalTok{(}\StringTok{"Krzywa przeżycia dla zmiennej"}\NormalTok{, var),}
+       \AttributeTok{xlab =} \StringTok{"Czas"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Prawdopodobieństwo przeżycia"}\NormalTok{)}
+  \FunctionTok{legend}\NormalTok{(}
+    \DecValTok{50}\NormalTok{, }\FloatTok{0.4}\NormalTok{, }
+    \AttributeTok{legend =} \FunctionTok{paste0}\NormalTok{(}\StringTok{"Q"}\NormalTok{, }\DecValTok{1}\SpecialCharTok{:}\DecValTok{4}\NormalTok{, }\StringTok{": "}\NormalTok{, var\_ranges),}
+    \AttributeTok{lty =} \DecValTok{1}\NormalTok{, }\AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"red"}\NormalTok{, }\StringTok{"green"}\NormalTok{, }\StringTok{"orange"}\NormalTok{, }\StringTok{"blue"}\NormalTok{), }\AttributeTok{bty =} \StringTok{"n"}\NormalTok{, }\AttributeTok{cex =} \FloatTok{0.8}
+\NormalTok{  )}
+  
+  \CommentTok{\# Test log{-}rank i test Peto{-}Peto}
+\NormalTok{  test\_logrank }\OtherTok{\textless{}{-}} \FunctionTok{survdiff}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(Time, Event) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ cleaned\_tree\_data[[var\_quartiles]], }\AttributeTok{rho =} \DecValTok{0}\NormalTok{, }\AttributeTok{data =}\NormalTok{ cleaned\_tree\_data) }\CommentTok{\# Log{-}rank}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{Wynik testu log{-}rank dla"}\NormalTok{, var, }\StringTok{":}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+  \FunctionTok{print}\NormalTok{(test\_logrank)}
+  
+\NormalTok{  test\_peto }\OtherTok{\textless{}{-}} \FunctionTok{survdiff}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(Time, Event) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ cleaned\_tree\_data[[var\_quartiles]], }\AttributeTok{rho =} \DecValTok{1}\NormalTok{, }\AttributeTok{data =}\NormalTok{ cleaned\_tree\_data) }\CommentTok{\# Peto{-}Peto}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{Wynik testu Peto{-}Peto dla"}\NormalTok{, var, }\StringTok{":}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+  \FunctionTok{print}\NormalTok{(test\_peto)}
+  
+  \CommentTok{\# Test Fleminga{-}Harringtona}
+\NormalTok{  test\_var }\OtherTok{\textless{}{-}} \FunctionTok{survfit}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(Time, Event) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ cleaned\_tree\_data[[var\_quartiles]], }\AttributeTok{data =}\NormalTok{ cleaned\_tree\_data, }\AttributeTok{conf.type =} \StringTok{"none"}\NormalTok{, }\AttributeTok{type =} \StringTok{"fleming{-}harrington"}\NormalTok{)}
+\NormalTok{  t2 }\OtherTok{\textless{}{-}} \FunctionTok{ten}\NormalTok{(test\_var)}
+  \FunctionTok{comp}\NormalTok{(t2, }\AttributeTok{p =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{, }\FloatTok{0.5}\NormalTok{, }\FloatTok{0.5}\NormalTok{), }\AttributeTok{q =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\FloatTok{0.5}\NormalTok{, }\DecValTok{2}\NormalTok{)) }\CommentTok{\# Różne wagi Fleminga{-}Harringtona}
+  
+\NormalTok{  b }\OtherTok{\textless{}{-}} \FunctionTok{attr}\NormalTok{(t2, }\StringTok{"lrt"}\NormalTok{)}
+\NormalTok{  c }\OtherTok{\textless{}{-}} \FunctionTok{attr}\NormalTok{(t2, }\StringTok{"tft"}\NormalTok{)}
+  
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{Wynik testu Fleminga{-}Harringtona dla"}\NormalTok{, var, }\StringTok{":}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+  \FunctionTok{print}\NormalTok{(}\FunctionTok{cbind}\NormalTok{(b}\SpecialCharTok{$}\NormalTok{W, b}\SpecialCharTok{$}\NormalTok{pChisq, c}\SpecialCharTok{$}\NormalTok{tft}\SpecialCharTok{$}\NormalTok{pNorm))}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Analiza dla zmiennej: AMF_Imp
+\end{verbatim}
+
+\includegraphics{AHZ_projekt---siewki_files/figure-latex/unnamed-chunk-19-1.pdf}
+
+\begin{verbatim}
+## 
+## Wynik testu log-rank dla AMF_Imp :
+## Call:
+## survdiff(formula = Surv(Time, Event) ~ cleaned_tree_data[[var_quartiles]], 
+##     data = cleaned_tree_data, rho = 0)
+## 
+##                                         N Observed Expected (O-E)^2/E (O-E)^2/V
+## cleaned_tree_data[[var_quartiles]]=Q1 481      113      120     0.427     0.748
+## cleaned_tree_data[[var_quartiles]]=Q2 479      136      122     1.618     2.860
+## cleaned_tree_data[[var_quartiles]]=Q3 488      135      127     0.443     0.796
+## cleaned_tree_data[[var_quartiles]]=Q4 472      122      136     1.520     2.802
+## 
+##  Chisq= 5.4  on 3 degrees of freedom, p= 0.1 
+## 
+## Wynik testu Peto-Peto dla AMF_Imp :
+## Call:
+## survdiff(formula = Surv(Time, Event) ~ cleaned_tree_data[[var_quartiles]], 
+##     data = cleaned_tree_data, rho = 1)
+## 
+##                                         N Observed Expected (O-E)^2/E (O-E)^2/V
+## cleaned_tree_data[[var_quartiles]]=Q1 481      101      107     0.300     0.576
+## cleaned_tree_data[[var_quartiles]]=Q2 479      122      108     1.689     3.276
+## cleaned_tree_data[[var_quartiles]]=Q3 488      119      113     0.322     0.635
+## cleaned_tree_data[[var_quartiles]]=Q4 472      107      121     1.596     3.230
+## 
+##  Chisq= 5.8  on 3 degrees of freedom, p= 0.1 
+##                 chiSq df pChisq
+## 1              5.3858  3      6
+## n              8.0082  3      3
+## sqrtN          6.5434  3      4
+## S1             8.2470  3      2
+## S2             8.2494  3      1
+## FH_p=0_q=1     4.1911  3      8
+## FH_p=1_q=0     5.7647  3      5
+## FH_p=1_q=1     4.0932  3      9
+## FH_p=0.5_q=0.5 3.9258  3     10
+## FH_p=0.5_q=2   4.9931  3      7
+## $tft
+##                          Q         Var       Z pNorm
+## 1              -4.2774e+01  4.5654e+02 -2.0019     4
+## n              -4.6092e+04  5.6742e+08 -1.9350     6
+## sqrtN          -1.3756e+03  4.8197e+05 -1.9815     5
+## S1             -3.2805e+01  2.6198e+02 -2.0268     1
+## S2             -3.2772e+01  2.6151e+02 -2.0266     2
+## FH_p=0_q=1     -4.0400e+00  5.8507e+00 -1.6702     9
+## FH_p=1_q=0     -3.8734e+01  3.6976e+02 -2.0144     3
+## FH_p=1_q=1     -3.5035e+00  4.3857e+00 -1.6730     8
+## FH_p=0.5_q=0.5 -1.1038e+01  4.0462e+01 -1.7353     7
+## FH_p=0.5_q=2   -4.9773e-01  9.3475e-02 -1.6280    10
+## 
+## $scores
+## [1] 1 2 3 4
+## 
+## 
+## Wynik testu Fleminga-Harringtona dla AMF_Imp :
+##       [,1]             [,2]                 [,3]                
+##  [1,] "1"              "0.145632892627605"  "0.045293979016227" 
+##  [2,] "n"              "0.045842649063934"  "0.0529954494813543"
+##  [3,] "sqrtN"          "0.0879684141391837" "0.0475336775257442"
+##  [4,] "S1"             "0.0411727256250638" "0.0426837672063729"
+##  [5,] "S2"             "0.0411280895131838" "0.0427049724313475"
+##  [6,] "FH_p=0_q=1"     "0.241552311161423"  "0.0948759084216455"
+##  [7,] "FH_p=1_q=0"     "0.123636475297475"  "0.0439727598779813"
+##  [8,] "FH_p=1_q=1"     "0.251571873723237"  "0.0943340356637474"
+##  [9,] "FH_p=0.5_q=0.5" "0.269590632613341"  "0.0826893884195798"
+## [10,] "FH_p=0.5_q=2"   "0.172302267110811"  "0.103533164632343" 
+## 
+## Analiza dla zmiennej: PHN_Imp
+\end{verbatim}
+
+\includegraphics{AHZ_projekt---siewki_files/figure-latex/unnamed-chunk-19-2.pdf}
+
+\begin{verbatim}
+## 
+## Wynik testu log-rank dla PHN_Imp :
+## Call:
+## survdiff(formula = Surv(Time, Event) ~ cleaned_tree_data[[var_quartiles]], 
+##     data = cleaned_tree_data, rho = 0)
+## 
+##                                         N Observed Expected (O-E)^2/E (O-E)^2/V
+## cleaned_tree_data[[var_quartiles]]=Q1 531      157      139     2.298     4.249
+## cleaned_tree_data[[var_quartiles]]=Q2 451      120      114     0.275     0.476
+## cleaned_tree_data[[var_quartiles]]=Q3 464      107      121     1.654     2.922
+## cleaned_tree_data[[var_quartiles]]=Q4 474      122      131     0.664     1.207
+## 
+##  Chisq= 6.6  on 3 degrees of freedom, p= 0.09 
+## 
+## Wynik testu Peto-Peto dla PHN_Imp :
+## Call:
+## survdiff(formula = Surv(Time, Event) ~ cleaned_tree_data[[var_quartiles]], 
+##     data = cleaned_tree_data, rho = 1)
+## 
+##                                         N Observed Expected (O-E)^2/E (O-E)^2/V
+## cleaned_tree_data[[var_quartiles]]=Q1 531    140.3      124     2.272     4.608
+## cleaned_tree_data[[var_quartiles]]=Q2 451    107.1      102     0.295     0.559
+## cleaned_tree_data[[var_quartiles]]=Q3 464     95.1      107     1.421     2.755
+## cleaned_tree_data[[var_quartiles]]=Q4 474    106.5      116     0.837     1.670
+## 
+##  Chisq= 7.1  on 3 degrees of freedom, p= 0.07 
+##                  chiSq df pChisq
+## 1               6.5658  3      6
+## n               9.8105  3      3
+## sqrtN           8.2433  3      4
+## S1             10.3691  3      2
+## S2             10.3727  3      1
+## FH_p=0_q=1      3.9548  3     10
+## FH_p=1_q=0      7.1068  3      5
+## FH_p=1_q=1      3.9955  3      9
+## FH_p=0.5_q=0.5  4.7046  3      7
+## FH_p=0.5_q=2    4.1773  3      8
+## $tft
+##                         Q        Var       Z pNorm
+## 1              2.0812e+01 4.7083e+02 0.95913     5
+## n              1.8826e+04 5.8375e+08 0.77919     8
+## sqrtN          6.1882e+02 4.9652e+05 0.87820     7
+## S1             9.8877e+00 2.6992e+02 0.60184     9
+## S2             9.8771e+00 2.6943e+02 0.60173    10
+## FH_p=0_q=1     2.6560e+00 6.0418e+00 1.08054     2
+## FH_p=1_q=0     1.8156e+01 3.8124e+02 0.92986     6
+## FH_p=1_q=1     2.2688e+00 4.5288e+00 1.06614     4
+## FH_p=0.5_q=0.5 6.9432e+00 4.1774e+01 1.07425     3
+## FH_p=0.5_q=2   3.5681e-01 9.6545e-02 1.14835     1
+## 
+## $scores
+## [1] 1 2 3 4
+## 
+## 
+## Wynik testu Fleminga-Harringtona dla PHN_Imp :
+##       [,1]             [,2]                 [,3]               
+##  [1,] "1"              "0.0871019820266095" "0.33749189914658" 
+##  [2,] "n"              "0.0202479051417913" "0.435867860594125"
+##  [3,] "sqrtN"          "0.0412412774974398" "0.379833043700665"
+##  [4,] "S1"             "0.0156757664328893" "0.547281928499573"
+##  [5,] "S2"             "0.0156497681816565" "0.547351139250827"
+##  [6,] "FH_p=0_q=1"     "0.266383148967825"  "0.279900090577214"
+##  [7,] "FH_p=1_q=0"     "0.0685718319629949" "0.352443778039111"
+##  [8,] "FH_p=1_q=1"     "0.261949355471345"  "0.286361687812806"
+##  [9,] "FH_p=0.5_q=0.5" "0.194746561173713"  "0.282709355147528"
+## [10,] "FH_p=0.5_q=2"   "0.242940836058035"  "0.250824706381865"
+## 
+## Analiza dla zmiennej: NSC_Imp
+\end{verbatim}
+
+\includegraphics{AHZ_projekt---siewki_files/figure-latex/unnamed-chunk-19-3.pdf}
+
+\begin{verbatim}
+## 
+## Wynik testu log-rank dla NSC_Imp :
+## Call:
+## survdiff(formula = Surv(Time, Event) ~ cleaned_tree_data[[var_quartiles]], 
+##     data = cleaned_tree_data, rho = 0)
+## 
+##                                         N Observed Expected (O-E)^2/E (O-E)^2/V
+## cleaned_tree_data[[var_quartiles]]=Q1 480      145      116    7.4873    12.950
+## cleaned_tree_data[[var_quartiles]]=Q2 502      140      136    0.0911     0.167
+## cleaned_tree_data[[var_quartiles]]=Q3 458       99      117    2.8097     4.907
+## cleaned_tree_data[[var_quartiles]]=Q4 480      122      137    1.6014     2.963
+## 
+##  Chisq= 16  on 3 degrees of freedom, p= 0.001 
+## 
+## Wynik testu Peto-Peto dla NSC_Imp :
+## Call:
+## survdiff(formula = Surv(Time, Event) ~ cleaned_tree_data[[var_quartiles]], 
+##     data = cleaned_tree_data, rho = 1)
+## 
+##                                         N Observed Expected (O-E)^2/E (O-E)^2/V
+## cleaned_tree_data[[var_quartiles]]=Q1 480    130.5      103    7.4768    14.176
+## cleaned_tree_data[[var_quartiles]]=Q2 502    124.4      121    0.0879     0.177
+## cleaned_tree_data[[var_quartiles]]=Q3 458     87.5      104    2.5910     4.966
+## cleaned_tree_data[[var_quartiles]]=Q4 480    106.6      121    1.7529     3.563
+## 
+##  Chisq= 17.5  on 3 degrees of freedom, p= 6e-04 
+##                  chiSq df pChisq
+## 1              16.0322  3      3
+## n              22.7769  3     10
+## sqrtN          19.9283  3      1
+## S1             24.2182  3      9
+## S2             24.2244  3      8
+## FH_p=0_q=1      5.3754  3      6
+## FH_p=1_q=0     17.4566  3      2
+## FH_p=1_q=1      5.8652  3      5
+## FH_p=0.5_q=0.5  9.4564  3      4
+## FH_p=0.5_q=2    3.0764  3      7
+## $tft
+##                         Q        Var       Z pNorm
+## 1              4.0509e+01 4.7114e+02 1.86628     6
+## n              4.7968e+04 5.8584e+08 1.98181     3
+## sqrtN          1.3802e+03 4.9762e+05 1.95652     4
+## S1             3.5186e+01 2.7080e+02 2.13815     2
+## S2             3.5155e+01 2.7032e+02 2.13819     1
+## FH_p=0_q=1     2.9026e+00 6.0244e+00 1.18258     9
+## FH_p=1_q=0     3.7606e+01 3.8171e+02 1.92484     5
+## FH_p=1_q=1     2.6021e+00 4.5164e+00 1.22439     8
+## FH_p=0.5_q=0.5 9.9548e+00 4.1703e+01 1.54153     7
+## FH_p=0.5_q=2   2.8106e-01 9.6200e-02 0.90618    10
+## 
+## $scores
+## [1] 1 2 3 4
+## 
+## 
+## Wynik testu Fleminga-Harringtona dla NSC_Imp :
+##       [,1]             [,2]                   [,3]                
+##  [1,] "1"              "0.00111689758573841"  "0.062002062837109" 
+##  [2,] "n"              "4.494718418524e-05"   "0.0475001019875356"
+##  [3,] "sqrtN"          "0.000175651484820127" "0.0504039107140077"
+##  [4,] "S1"             "2.24925705346601e-05" "0.03250421096949"  
+##  [5,] "S2"             "2.24251206336623e-05" "0.0325011187997661"
+##  [6,] "FH_p=0_q=1"     "0.146286176812556"    "0.236977126550604" 
+##  [7,] "FH_p=1_q=0"     "0.00056924679552639"  "0.0542488078213301"
+##  [8,] "FH_p=1_q=1"     "0.118355483003373"    "0.220803506464501" 
+##  [9,] "FH_p=0.5_q=0.5" "0.023800167649998"    "0.123187203150616" 
+## [10,] "FH_p=0.5_q=2"   "0.379988636213086"    "0.364838177288402" 
+## 
+## Analiza dla zmiennej: LIG_Imp
+\end{verbatim}
+
+\includegraphics{AHZ_projekt---siewki_files/figure-latex/unnamed-chunk-19-4.pdf}
+
+\begin{verbatim}
+## 
+## Wynik testu log-rank dla LIG_Imp :
+## Call:
+## survdiff(formula = Surv(Time, Event) ~ cleaned_tree_data[[var_quartiles]], 
+##     data = cleaned_tree_data, rho = 0)
+## 
+##                                         N Observed Expected (O-E)^2/E (O-E)^2/V
+## cleaned_tree_data[[var_quartiles]]=Q1 480      101      126   4.84865    8.6584
+## cleaned_tree_data[[var_quartiles]]=Q2 480      147      129   2.52132    4.5584
+## cleaned_tree_data[[var_quartiles]]=Q3 480      128      127   0.00994    0.0178
+## cleaned_tree_data[[var_quartiles]]=Q4 480      130      124   0.24575    0.4364
+## 
+##  Chisq= 10.3  on 3 degrees of freedom, p= 0.02 
+## 
+## Wynik testu Peto-Peto dla LIG_Imp :
+## Call:
+## survdiff(formula = Surv(Time, Event) ~ cleaned_tree_data[[var_quartiles]], 
+##     data = cleaned_tree_data, rho = 1)
+## 
+##                                         N Observed Expected (O-E)^2/E (O-E)^2/V
+## cleaned_tree_data[[var_quartiles]]=Q1 480     89.6      112    4.3259    8.4779
+## cleaned_tree_data[[var_quartiles]]=Q2 480    130.8      114    2.3882    4.7412
+## cleaned_tree_data[[var_quartiles]]=Q3 480    113.4      113    0.0052    0.0102
+## cleaned_tree_data[[var_quartiles]]=Q4 480    115.2      111    0.1979    0.3856
+## 
+##  Chisq= 10.2  on 3 degrees of freedom, p= 0.02 
+##                  chiSq df pChisq
+## 1              10.2532  3      1
+## n               8.2761  3      9
+## sqrtN           9.4799  3      5
+## S1              9.8253  3      3
+## S2              9.8228  3      4
+## FH_p=0_q=1      8.6374  3      8
+## FH_p=1_q=0     10.2130  3      2
+## FH_p=1_q=1      8.7183  3      7
+## FH_p=0.5_q=0.5  9.3644  3      6
+## FH_p=0.5_q=2    7.9378  3     10
+## $tft
+##                          Q         Var       Z pNorm
+## 1              -6.1874e+01  4.7261e+02 -2.8462     2
+## n              -6.2490e+04  5.7803e+08 -2.5992     7
+## sqrtN          -1.9464e+03  4.9484e+05 -2.7669     5
+## S1             -4.6087e+01  2.6773e+02 -2.8166     3
+## S2             -4.6041e+01  2.6725e+02 -2.8163     4
+## FH_p=0_q=1     -6.0988e+00  6.1587e+00 -2.4575     9
+## FH_p=1_q=0     -5.5775e+01  3.8173e+02 -2.8547     1
+## FH_p=1_q=1     -5.3280e+00  4.6131e+00 -2.4807     8
+## FH_p=0.5_q=0.5 -1.7383e+01  4.2358e+01 -2.6710     6
+## FH_p=0.5_q=2   -7.1612e-01  9.8741e-02 -2.2790    10
+## 
+## $scores
+## [1] 1 2 3 4
+## 
+## 
+## Wynik testu Fleminga-Harringtona dla LIG_Imp :
+##       [,1]             [,2]                 [,3]                 
+##  [1,] "1"              "0.0165319246963159" "0.00442501598629641"
+##  [2,] "n"              "0.0406379995646987" "0.00934464993330719"
+##  [3,] "sqrtN"          "0.0235463719433535" "0.00565950316636243"
+##  [4,] "S1"             "0.0201113360869264" "0.0048533293222659" 
+##  [5,] "S2"             "0.0201340421754539" "0.00485751140130608"
+##  [6,] "FH_p=0_q=1"     "0.034520864586555"  "0.013990281730935"  
+##  [7,] "FH_p=1_q=0"     "0.0168397577451563" "0.00430751066292689"
+##  [8,] "FH_p=1_q=1"     "0.0332797901603382" "0.0131134770982784" 
+##  [9,] "FH_p=0.5_q=0.5" "0.0248187483586167" "0.00756327968881476"
+## [10,] "FH_p=0.5_q=2"   "0.0473150582400256" "0.022669994170506"
+\end{verbatim}
+
+Poza PHN\_Imp i AMF\_Imp wszystkie zmienne sa istotne statystycznie. -
+wiec wyeliminujemy te zmienna z modelu coxa
+
+Wyniki przeprowadzonych testów wskazują, że zmienne PHN\_Imp oraz
+AMF\_Imp nie wykazują istotności statystycznej w analizie przeżywalności
+(p \textgreater{} 0.05). Oznacza to, że te zmienne nie mają istotnego
+wpływu na przewidywanie przeżywalności w naszym modelu. Dlatego zostaną
+one wykluczone z modelu Coxa, aby poprawić jego przejrzystość oraz
+zminimalizować potencjalny wpływ zmiennych niezwiązanych z
+przeżywalnością na jakość modelu. Eliminacja zmiennych nieistotnych
+statystycznie jest standardową praktyką w analizach tego typu. Pozwala
+to skoncentrować się na zmiennych, które realnie wpływają na wynik
+(przeżywalność), co prowadzi do bardziej wiarygodnych i
+interpretowalnych wyników modelu.
+
+W ten sposób uproszczony model hazardu Coxa będzie oparty jedynie na
+zmiennych istotnych statystycznie, co zapewni bardziej precyzyjne
+oszacowania współczynników hazardu oraz lepszą interpretację wyników. W
+związku z tym do dalszych analiz w modelu Coxa uwzględnimy zmienne:
+species, light, microbe, NSC\_imp\_quartiles oraz LIG-Imp\_quartiles.
+Zmniejszenie liczby zmiennych w modelu poprawi również efektywność
+obliczeń oraz pozwoli uniknąć problemu współliniowości
+(multikolinearności). W dalszej części analiz przeprowadzimy diagnostykę
+dla uproszczonego modelu oraz ocenimy jego dopasowanie i przydatność w
+przewidywaniu przeżywalnośc
+
+\section{4. Model hazardu Coxa}\label{model-hazardu-coxa}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Lista zmiennych ilościowych i ich zakresów}
+\NormalTok{Cox}\OtherTok{=}\FunctionTok{coxph}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(Time,Event)}\SpecialCharTok{\textasciitilde{}}\NormalTok{Species}\SpecialCharTok{+}\NormalTok{Light}\SpecialCharTok{+}\NormalTok{Microbe}\SpecialCharTok{+}\FunctionTok{factor}\NormalTok{(NSC\_Imp\_quartiles)}\SpecialCharTok{+}\FunctionTok{factor}\NormalTok{(LIG\_Imp\_quartiles), }\AttributeTok{data=}\NormalTok{cleaned\_tree\_data) }\CommentTok{\# factor bo mamy grupy pogrupowane}
+\FunctionTok{summary}\NormalTok{(Cox)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Call:
+## coxph(formula = Surv(Time, Event) ~ Species + Light + Microbe + 
+##     factor(NSC_Imp_quartiles) + factor(LIG_Imp_quartiles), data = cleaned_tree_data)
+## 
+##   n= 1920, number of events= 506 
+## 
+##                                 coef exp(coef) se(coef)      z Pr(>|z|)   
+## SpeciesAcru                  0.14926   1.16098  0.10895  1.370  0.17068   
+## SpeciesAcsa                 -0.12265   0.88457  0.11477 -1.069  0.28521   
+## LightLow                     0.07225   1.07492  0.11630  0.621  0.53445   
+## MicrobeControl              -0.22993   0.79459  0.12723 -1.807  0.07074 . 
+## MicrobeLarge                -0.22795   0.79617  0.12962 -1.759  0.07864 . 
+## MicrobeSmall                -0.02891   0.97151  0.12596 -0.229  0.81849   
+## factor(NSC_Imp_quartiles)Q2 -0.21885   0.80344  0.12780 -1.712  0.08683 . 
+## factor(NSC_Imp_quartiles)Q3 -0.44806   0.63886  0.15646 -2.864  0.00419 **
+## factor(NSC_Imp_quartiles)Q4 -0.38330   0.68161  0.16961 -2.260  0.02383 * 
+## factor(LIG_Imp_quartiles)Q2  0.37411   1.45370  0.13211  2.832  0.00463 **
+## factor(LIG_Imp_quartiles)Q3  0.24215   1.27398  0.13654  1.773  0.07615 . 
+## factor(LIG_Imp_quartiles)Q4  0.44672   1.56317  0.14423  3.097  0.00195 **
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+##                             exp(coef) exp(-coef) lower .95 upper .95
+## SpeciesAcru                    1.1610     0.8613    0.9378    1.4373
+## SpeciesAcsa                    0.8846     1.1305    0.7064    1.1077
+## LightLow                       1.0749     0.9303    0.8558    1.3501
+## MicrobeControl                 0.7946     1.2585    0.6192    1.0196
+## MicrobeLarge                   0.7962     1.2560    0.6176    1.0264
+## MicrobeSmall                   0.9715     1.0293    0.7590    1.2435
+## factor(NSC_Imp_quartiles)Q2    0.8034     1.2446    0.6254    1.0322
+## factor(NSC_Imp_quartiles)Q3    0.6389     1.5653    0.4701    0.8681
+## factor(NSC_Imp_quartiles)Q4    0.6816     1.4671    0.4888    0.9504
+## factor(LIG_Imp_quartiles)Q2    1.4537     0.6879    1.1221    1.8833
+## factor(LIG_Imp_quartiles)Q3    1.2740     0.7849    0.9749    1.6649
+## factor(LIG_Imp_quartiles)Q4    1.5632     0.6397    1.1782    2.0739
+## 
+## Concordance= 0.616  (se = 0.015 )
+## Likelihood ratio test= 37.49  on 12 df,   p=2e-04
+## Wald test            = 37.03  on 12 df,   p=2e-04
+## Score (logrank) test = 37.25  on 12 df,   p=2e-04
+\end{verbatim}
+
+Interpretacja:
+
+Model proporcjonalnych hazardów Coxa (Cox proportional hazards model) to
+popularna metoda analizy przeżycia, która umożliwia oszacowanie wpływu
+zmiennych niezależnych (tzw. predyktorów) na ryzyko wystąpienia
+określonego zdarzenia. Model zakłada, że stosunek hazardów dla różnych
+grup jest stały w czasie (proporcjonalność hazardów), co pozwala na
+porównanie grup przy uwzględnieniu wpływu wielu zmiennych jednocześnie.
+
+Ropoczynamy analizę od (3) testów globalnych. p \textless0,05 co
+wskazuje na istotnosć statystyczną modelu.
+
+Testy istotności globalnej:
+
+Likelihood ratio test: 37.49 na 12 stopniach swobody, p = 2e-04 Wald
+test: 37.03 na 12 stopniach swobody, p = 2e-04 Score (logrank) test:
+37.25 na 12 stopniach swobody, p = 2e-04
+
+Concordance (Koniordancja): 0.616 (se = 0.015)
+
+Wartość koniordancji wynosząca 0.616 wskazuje na umiarkowaną zdolność
+modelu do przewidywania kolejności zdarzeń (martwych drzew). Wartość 0.5
+oznacza model losowy, a 1.0 idealne dopasowanie.
+
+Interpretacja zmiennych
+
+Species (Gatunek drzewa) SpeciesAcru: Współczynnik (coef): 0.14926
+Hazard Ratio (exp(coef)): 1.16098 Interpretacja: Drzewa gatunku Acru
+mają około 16\% wyższe ryzyko śmierci w porównaniu do referencyjnego
+gatunku Acne, ale różnica ta nie jest statystycznie istotna (p =
+0.17068). SpeciesAcsa: Współczynnik (coef): -0.12265 Hazard Ratio
+(exp(coef)): 0.88457 Interpretacja: Drzewa gatunku Acsa mają około 11\%
+niższe ryzyko śmierci w porównaniu do referencyjnego gatunku Acne,
+jednak różnica nie jest statystycznie istotna (p = 0.28521).
+
+Light (Poziom światła) LightLow: Współczynnik (coef): 0.07225 Hazard
+Ratio (exp(coef)): 1.07492 Interpretacja: Drzewa eksponowane na niski
+poziom światła mają około 7,5\% wyższe ryzyko śmierci w porównaniu do
+drzew eksponowanych na wysoki poziom światła, ale różnica nie jest
+statystycznie istotna (p = 0.53445).
+
+Microbe (Rodzaj mikrobu) MicrobeControl: Współczynnik (coef): -0.22993
+Hazard Ratio (exp(coef)): 0.79459 Interpretacja: Drzewa traktowane
+kontrolnym mikrobu mają około 20,5\% niższe ryzyko śmierci w porównaniu
+do grupy referencyjnej, zbliżając się do istotności statystycznej (p =
+0.07074). MicrobeLarge: Współczynnik (coef): -0.22795 Hazard Ratio
+(exp(coef)): 0.79617 Interpretacja: Drzewa traktowane dużym mikrobem
+mają około 20,4\% niższe ryzyko śmierci w porównaniu do grupy
+referencyjnej, zbliżając się do istotności statystycznej (p = 0.07864).
+MicrobeSmall: Współczynnik (coef): -0.02891 Hazard Ratio (exp(coef)):
+0.97151 Interpretacja: Drzewa traktowane małym mikrobem mają około
+2,85\% niższe ryzyko śmierci w porównaniu do grupy referencyjnej, ale
+różnica jest nieistotna (p = 0.81849).
+
+factor(NSC\_Imp\_quartiles) (Kwartyle procentu suchej masy węglowodanów
+niestrukturalnych) Q2: Współczynnik (coef): -0.21885 Hazard Ratio
+(exp(coef)): 0.80344 Interpretacja: Drzewa w drugim kwartylu NSC\_Imp
+mają około 19,7\% niższe ryzyko śmierci w porównaniu do pierwszego
+kwartylu, zbliżając się do istotności statystycznej (p = 0.08683). Q3:
+Współczynnik (coef): -0.44806 Hazard Ratio (exp(coef)): 0.63886
+Interpretacja: Drzewa w trzecim kwartylu NSC\_Imp mają około 36,1\%
+niższe ryzyko śmierci w porównaniu do pierwszego kwartylu, co jest
+statystycznie istotne (p = 0.00419). Q4: Współczynnik (coef): -0.38330
+Hazard Ratio (exp(coef)): 0.68161 Interpretacja: Drzewa w czwartym
+kwartylu NSC\_Imp mają około 31,8\% niższe ryzyko śmierci w porównaniu
+do pierwszego kwartylu, co jest statystycznie istotne (p = 0.02383).
+
+factor(LIG\_Imp\_quartiles) (Kwartyle procentu suchej masy ligniny) Q2:
+Współczynnik (coef): 0.37411 Hazard Ratio (exp(coef)): 1.45370
+Interpretacja: Drzewa w drugim kwartylu LIG\_Imp mają około 45,4\%
+wyższe ryzyko śmierci w porównaniu do pierwszego kwartylu, co jest
+statystycznie istotne (p = 0.00463). Q3: Współczynnik (coef): 0.24215
+Hazard Ratio (exp(coef)): 1.27398 Interpretacja: Drzewa w trzecim
+kwartylu LIG\_Imp mają około 27,4\% wyższe ryzyko śmierci w porównaniu
+do pierwszego kwartylu, zbliżając się do istotności statystycznej (p =
+0.07615). Q4: Współczynnik (coef): 0.44672 Hazard Ratio (exp(coef)):
+1.56317 Interpretacja: Drzewa w czwartym kwartylu LIG\_Imp mają około
+56,3\% wyższe ryzyko śmierci w porównaniu do pierwszego kwartylu, co
+jest statystycznie istotne (p = 0.00195).
+
+Podsumowanie:
+
+Kwartyle procentu suchej masy węglowodanów niestrukturalnych
+(NSC\_Imp\_quartiles):
+
+Q3 i Q4: Statystycznie istotnie obniżają ryzyko śmierci drzew (p
+\textless{} 0.05). Drzewa w wyższych kwartylach NSC\_Imp (Q3 i Q4) mają
+znacząco niższe ryzyko śmierci, co sugeruje, że wyższy poziom
+węglowodanów niestrukturalnych jest korzystny dla przeżywalności drzew.
+Q2: Pokazuje marginalnie istotny wpływ na obniżenie ryzyka (p ≈ 0.09),
+co sugeruje trend w kierunku obniżenia ryzyka, ale nie jest to
+wystarczająco silne, aby uznać to za istotne statystycznie.
+
+Kwartyle procentu suchej masy ligniny (LIG\_Imp\_quartiles):
+
+Q2, Q4: Statystycznie istotnie zwiększają ryzyko śmierci drzew (p
+\textless{} 0.01). Drzewa w wyższych kwartylach LIG\_Imp (Q2 i Q4) mają
+znacząco wyższe ryzyko śmierci, co sugeruje, że wyższy poziom ligniny
+może być związany z gorszą przeżywalnością drzew. Q3: Pokazuje
+marginalnie istotny wpływ na zwiększenie ryzyka (p ≈ 0.08), co wskazuje
+na trend w kierunku wyższego ryzyka, ale nie jest to wystarczająco
+silne, aby uznać to za istotne statystycznie.
+
+Węglowodany niestrukturalne (NSC): Wyższy poziom NSC jest korzystny dla
+przeżywalności drzew. Lignina (LIG): Wyższy poziom ligniny jest związany
+z wyższym ryzykiem śmierci drzew.
+
+\subsection{Badanie współliniowości dla modelu
+Coxa}\label{badanie-wspuxf3ux142liniowoux15bci-dla-modelu-coxa}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Współliniowość modelu VIF}
+\FunctionTok{install.packages}\NormalTok{(}\StringTok{"car"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## package 'car' successfully unpacked and MD5 sums checked
+## 
+## The downloaded binary packages are in
+##  C:\Users\Kamil_Laskowski\AppData\Local\Temp\RtmpuwM8jt\downloaded_packages
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(car)}
+\FunctionTok{vif}\NormalTok{(Cox)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                               GVIF Df GVIF^(1/(2*Df))
+## Species                   1.112073  2        1.026912
+## Light                     1.704772  1        1.305669
+## Microbe                   1.195235  3        1.030170
+## factor(NSC_Imp_quartiles) 2.178789  3        1.138595
+## factor(LIG_Imp_quartiles) 1.408152  3        1.058705
+\end{verbatim}
+
+Interpretacja:
+
+Wartości VIF pomiędzy 1, a 5 sugerują umiarkowany akceptowalny wpływ
+każdej zmiennej na model.
+
+Wartości współczynnika inflacji wariancji (VIF) są wykorzystywane do
+oceny problemu współliniowości pomiędzy zmiennymi w modelu.
+
+Wartości VIF między 1 a 5 sugerują umiarkowany, ale akceptowalny wpływ
+zmiennych na model. Oznacza to, że zmienne w modelu nie są silnie
+skorelowane, co pozwala na zachowanie stabilności modelu i wiarygodności
+oszacowań.
+
+Podsumowując, wartości VIF pomiędzy 1 a 5 potwierdzają, że zmienne w
+modelu Coxa nie mają nadmiernej współliniowości i mogą być
+interpretowane w sposób rzetelny, co sprawia, że model jest adekwatny do
+dalszej analizy.
+
+\subsection{Wybór najlepszego modelu przy pomocy procedury krokowej i
+selekcja
+zmiennych:}\label{wybuxf3r-najlepszego-modelu-przy-pomocy-procedury-krokowej-i-selekcja-zmiennych}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Metoda krokowa AIC wyboru najlepszego modelu}
+\FunctionTok{library}\NormalTok{(MASS)}
+\FunctionTok{stepAIC}\NormalTok{(Cox,}\AttributeTok{direction=}\StringTok{"backward"}\NormalTok{) }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Start:  AIC=6756.64
+## Surv(Time, Event) ~ Species + Light + Microbe + factor(NSC_Imp_quartiles) + 
+##     factor(LIG_Imp_quartiles)
+## 
+##                             Df    AIC
+## - Light                      1 6755.0
+## - Microbe                    3 6756.4
+## <none>                         6756.6
+## - Species                    2 6758.6
+## - factor(NSC_Imp_quartiles)  3 6759.2
+## - factor(LIG_Imp_quartiles)  3 6762.6
+## 
+## Step:  AIC=6755.03
+## Surv(Time, Event) ~ Species + Microbe + factor(NSC_Imp_quartiles) + 
+##     factor(LIG_Imp_quartiles)
+## 
+##                             Df    AIC
+## - Microbe                    3 6754.7
+## <none>                         6755.0
+## - Species                    2 6756.8
+## - factor(LIG_Imp_quartiles)  3 6761.4
+## - factor(NSC_Imp_quartiles)  3 6765.2
+## 
+## Step:  AIC=6754.67
+## Surv(Time, Event) ~ Species + factor(NSC_Imp_quartiles) + factor(LIG_Imp_quartiles)
+## 
+##                             Df    AIC
+## <none>                         6754.7
+## - Species                    2 6756.2
+## - factor(LIG_Imp_quartiles)  3 6763.3
+## - factor(NSC_Imp_quartiles)  3 6765.1
+\end{verbatim}
+
+\begin{verbatim}
+## Call:
+## coxph(formula = Surv(Time, Event) ~ Species + factor(NSC_Imp_quartiles) + 
+##     factor(LIG_Imp_quartiles), data = cleaned_tree_data)
+## 
+##                                coef exp(coef) se(coef)      z        p
+## SpeciesAcru                  0.1404    1.1507   0.1085  1.293 0.195965
+## SpeciesAcsa                 -0.1217    0.8854   0.1140 -1.067 0.285750
+## factor(NSC_Imp_quartiles)Q2 -0.2367    0.7892   0.1221 -1.938 0.052604
+## factor(NSC_Imp_quartiles)Q3 -0.4892    0.6131   0.1367 -3.580 0.000344
+## factor(NSC_Imp_quartiles)Q4 -0.4442    0.6413   0.1324 -3.355 0.000793
+## factor(LIG_Imp_quartiles)Q2  0.4018    1.4945   0.1305  3.079 0.002075
+## factor(LIG_Imp_quartiles)Q3  0.2340    1.2637   0.1343  1.743 0.081341
+## factor(LIG_Imp_quartiles)Q4  0.4827    1.6204   0.1416  3.409 0.000651
+## 
+## Likelihood ratio test=31.46  on 8 df, p=0.0001162
+## n= 1920, number of events= 506
+\end{verbatim}
+
+Interpretacja:
+
+Dla: Surv(Time, Event) \textasciitilde{} Species + Light + Microbe +
+factor(NSC\_Imp\_quartiles) + factor(LIG\_Imp\_quartiles)
+
+AIC początkowy: 6756.64
+
+Kryterium AIC-Im niższa wartość AIC, tym lepsze dopasowanie modelu przy
+uwzględnieniu liczby zmiennych.
+
+Krok 1. Najniższy AIC: Usunięto zmienną Light (AIC = 6755.0) Krok 2.
+Najniższy AIC: Usunięto zmienną Microbe (AIC = 6754.7) Krok 3. Finalny
+AIC: 6754.67 Nie usunięto żadnej zmiennej, kończąc proces selekcji.
+
+Finalny model: Surv(Time, Event) \textasciitilde{} Species +
+factor(NSC\_Imp\_quartiles) + factor(LIG\_Imp\_quartiles)
+
+\subsection{Uproszczony model hazardu
+Coxa}\label{uproszczony-model-hazardu-coxa}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Lista zmiennych ilościowych i ich zakresów}
+\NormalTok{Cox2}\OtherTok{=}\FunctionTok{coxph}\NormalTok{(}\AttributeTok{formula =} \FunctionTok{Surv}\NormalTok{(Time, Event) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Species }\SpecialCharTok{+} \FunctionTok{factor}\NormalTok{(NSC\_Imp\_quartiles) }\SpecialCharTok{+} 
+    \FunctionTok{factor}\NormalTok{(LIG\_Imp\_quartiles), }\AttributeTok{data =}\NormalTok{ cleaned\_tree\_data)}
+\FunctionTok{summary}\NormalTok{(Cox2)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Call:
+## coxph(formula = Surv(Time, Event) ~ Species + factor(NSC_Imp_quartiles) + 
+##     factor(LIG_Imp_quartiles), data = cleaned_tree_data)
+## 
+##   n= 1920, number of events= 506 
+## 
+##                                coef exp(coef) se(coef)      z Pr(>|z|)    
+## SpeciesAcru                  0.1404    1.1507   0.1085  1.293 0.195965    
+## SpeciesAcsa                 -0.1217    0.8854   0.1140 -1.067 0.285750    
+## factor(NSC_Imp_quartiles)Q2 -0.2367    0.7892   0.1221 -1.938 0.052604 .  
+## factor(NSC_Imp_quartiles)Q3 -0.4892    0.6131   0.1367 -3.580 0.000344 ***
+## factor(NSC_Imp_quartiles)Q4 -0.4442    0.6413   0.1324 -3.355 0.000793 ***
+## factor(LIG_Imp_quartiles)Q2  0.4018    1.4945   0.1305  3.079 0.002075 ** 
+## factor(LIG_Imp_quartiles)Q3  0.2340    1.2637   0.1343  1.743 0.081341 .  
+## factor(LIG_Imp_quartiles)Q4  0.4827    1.6204   0.1416  3.409 0.000651 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+##                             exp(coef) exp(-coef) lower .95 upper .95
+## SpeciesAcru                    1.1507     0.8690    0.9302    1.4235
+## SpeciesAcsa                    0.8854     1.1294    0.7081    1.1071
+## factor(NSC_Imp_quartiles)Q2    0.7892     1.2670    0.6212    1.0027
+## factor(NSC_Imp_quartiles)Q3    0.6131     1.6310    0.4690    0.8014
+## factor(NSC_Imp_quartiles)Q4    0.6413     1.5593    0.4948    0.8313
+## factor(LIG_Imp_quartiles)Q2    1.4945     0.6691    1.1573    1.9301
+## factor(LIG_Imp_quartiles)Q3    1.2637     0.7913    0.9713    1.6442
+## factor(LIG_Imp_quartiles)Q4    1.6204     0.6171    1.2278    2.1386
+## 
+## Concordance= 0.604  (se = 0.015 )
+## Likelihood ratio test= 31.46  on 8 df,   p=1e-04
+## Wald test            = 31.29  on 8 df,   p=1e-04
+## Score (logrank) test = 31.51  on 8 df,   p=1e-04
+\end{verbatim}
+
+Interpretacja zmiennych:
+
+Species (Gatunek drzewa): SpeciesAcru: coef = 0.1404: Dodatni
+współczynnik sugeruje, że gatunek Acru ma wyższe ryzyko śmierci w
+porównaniu do referencyjnego gatunku Acne. exp(coef) = 1.1507: Hazard
+Ratio (HR) ≈ 1.16 oznacza około 16\% wyższe ryzyko śmierci dla gatunku
+Acru w porównaniu do Acne. p = 0.19597: Różnica nie jest statystycznie
+istotna (p \textgreater{} 0.05). SpeciesAcsa: coef = -0.1217: Ujemny
+współczynnik sugeruje, że gatunek Acsa ma niższe ryzyko śmierci w
+porównaniu do Acne. exp(coef) = 0.8854: HR ≈ 0.89 oznacza około 11\%
+niższe ryzyko śmierci dla gatunku Acsa w porównaniu do Acne. p =
+0.28575: Różnica nie jest statystycznie istotna (p \textgreater{} 0.05).
+
+factor(NSC\_Imp\_quartiles) (Kwartyle procentu suchej masy węglowodanów
+niestrukturalnych): Q2: coef = -0.2367 exp(coef) = 0.7892: HR ≈ 0.79
+oznacza około 21\% niższe ryzyko śmierci dla drzew w drugim kwartylu
+NSC\_Imp w porównaniu do pierwszego kwartylu. p = 0.05260: Marginalnie
+istotny wpływ (blisko progu 0.05). Q3: coef = -0.4892 exp(coef) =
+0.6131: HR ≈ 0.61 oznacza około 39\% niższe ryzyko śmierci dla drzew w
+trzecim kwartylu NSC\_Imp. p = 0.000344: Bardzo istotny wpływ (p
+\textless{} 0.001). Q4: coef = -0.4442 exp(coef) = 0.6413: HR ≈ 0.64
+oznacza około 36\% niższe ryzyko śmierci dla drzew w czwartym kwartylu
+NSC\_Imp. p = 0.000793: Bardzo istotny wpływ (p \textless{} 0.001).
+
+factor(LIG\_Imp\_quartiles) (Kwartyle procentu suchej masy ligniny): Q2:
+coef = 0.4018 exp(coef) = 1.4945: HR ≈ 1.49 oznacza około 49\% wyższe
+ryzyko śmierci dla drzew w drugim kwartylu LIG\_Imp w porównaniu do
+pierwszego kwartylu. p = 0.002075: Bardzo istotny wpływ (p \textless{}
+0.01). Q3: coef = 0.2340 exp(coef) = 1.2637: HR ≈ 1.26 oznacza około
+27\% wyższe ryzyko śmierci dla drzew w trzecim kwartylu LIG\_Imp. p =
+0.081341: Marginalnie istotny wpływ (p \textless{} 0.1). Q4: coef =
+0.4827 exp(coef) = 1.6204: HR ≈ 1.62 oznacza około 62\% wyższe ryzyko
+śmierci dla drzew w czwartym kwartylu LIG\_Imp. p = 0.000651: Bardzo
+istotny wpływ (p \textless{} 0.001).
+
+Istotne Zmienne:
+
+Kwartyle NSC\_Imp (Q3, Q4): Obniżają ryzyko śmierci drzew o około
+36-39\% w porównaniu do pierwszego kwartylu. Interpretacja biologiczna:
+Wyższy poziom węglowodanów niestrukturalnych (NSC) jest korzystny dla
+przeżywalności drzew, prawdopodobnie związany z lepszą rezerwą
+energetyczną.
+
+Kwartyle LIG\_Imp (Q2, Q4): Zwiększają ryzyko śmierci drzew o około
+27-62\% w porównaniu do pierwszego kwartylu. Interpretacja biologiczna:
+Wyższy poziom ligniny (LIG) może być związany z większym stresem
+fizjologicznym lub innymi negatywnymi czynnikami wpływającymi na
+przeżywalność drzew.
+
+Ocena dopasowania modelu:
+
+Likelihood ratio test = 31.46 na 8 stopniach swobody, p = 0.0001162
+Interpretacja: Model jest statystycznie istotny, co oznacza, że zmienne
+uwzględnione w modelu mają istotny wpływ na przeżywalność drzew.
+
+Concordance (Koniordancja) = 0.616 (se = 0.015) Interpretacja: Wskaźnik
+koniordancji na poziomie 0.616 wskazuje na umiarkowaną zdolność modelu
+do przewidywania kolejności zdarzeń (śmierci drzew). Wartość 0.5 oznacza
+model losowy, a 1.0 idealne dopasowanie.
+
+\subsection{Test istotności interakcji zmiennych objaśniających z
+funkcją
+czasu:}\label{test-istotnoux15bci-interakcji-zmiennych-objaux15bniajux105cych-z-funkcjux105-czasu}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Sprawdzanie proporcjonalności hazardów}
+\NormalTok{Prop}\OtherTok{=}\FunctionTok{cox.zph}\NormalTok{(Cox,}\AttributeTok{transform=}\StringTok{"identity"}\NormalTok{) }
+\FunctionTok{print}\NormalTok{(Prop)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                            chisq df       p
+## Species                   12.576  2 0.00186
+## Light                     16.445  1 5.0e-05
+## Microbe                   39.326  3 1.5e-08
+## factor(NSC_Imp_quartiles) 17.461  3 0.00057
+## factor(LIG_Imp_quartiles)  0.717  3 0.86927
+## GLOBAL                    72.930 12 9.0e-11
+\end{verbatim}
+
+Sprawdzono założenia proporcjonalności hazardów (PH) w modelu Coxa
+proporcjonalnych hazardów. Założenie PH jest kluczowe dla poprawności
+modelu Coxa, ponieważ zakłada, że stosunek hazardów (ryzyk śmierci)
+między dowolnymi dwiema jednostkami jest stały w czasie.
+
+Test cox.zph wykorzystuje reszty Schoenfelda do oceny, czy istnieje
+zależność między czasem a hazardem dla każdej zmiennej objaśniającej.
+Wynik testu zawiera statystykę chi-kwadrat, liczbę stopni swobody (df)
+oraz wartość p dla każdej zmiennej oraz test globalny dla całego modelu.
+
+WNIOSEK:
+
+Jedynie Procent suchej masy ligniny (LIG\_Imp\_quartiles) spełnia
+założenie proporcjonalności hazardów, gdyż p\textgreater0,05
+
+Dla pozostałych zmiennych p\textless0,05: Istnieją dowody na naruszenie
+założenia PH dla zmiennej
+
+Test GLOBAL
+
+Chi-kwadrat (chisq): 72.930 Stopnie swobody (df): 12 Wartość p: 9.0e-11
+
+Interpretacja:
+
+p \textless{} 0.05: Istnieją dowody na naruszenie założenia PH w całym
+modelu. Wniosek: Łącznie, model Coxa nie spełnia założenia
+proporcjonalności hazardów. Nawet jeśli niektóre zmienne spełniają to
+założenie, obecność innych naruszeń wpływa na cały model.
+
+Następnie dokonano graficznej analizy założenia proporcjonalności.W pływ
+na hazard w sposób zmienny w czasie.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{schoenfeld }\OtherTok{\textless{}{-}} \FunctionTok{cox.zph}\NormalTok{(Cox)}
+\FunctionTok{plot}\NormalTok{(schoenfeld)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{AHZ_projekt---siewki_files/figure-latex/unnamed-chunk-25-1.pdf}
+\includegraphics{AHZ_projekt---siewki_files/figure-latex/unnamed-chunk-25-2.pdf}
+\includegraphics{AHZ_projekt---siewki_files/figure-latex/unnamed-chunk-25-3.pdf}
+\includegraphics{AHZ_projekt---siewki_files/figure-latex/unnamed-chunk-25-4.pdf}
+\includegraphics{AHZ_projekt---siewki_files/figure-latex/unnamed-chunk-25-5.pdf}
+
+\section{Wnioski:}\label{wnioski}
+
+Nie zostały spełnione założenia o proporcjonalności hazardu. Wydaje się,
+że powodem może być ogromna ilość zdarzeń (Event=1) dla 63 dnia trwania
+eksperymentu. Poniżej zaprezentowano wykres prezentujący tę
+dysproporcję:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Tworzenie wykresu}
+\CommentTok{\# Zliczenie wystąpień Event = 1 dla każdej wartości Time}
+\NormalTok{event\_count }\OtherTok{\textless{}{-}}\NormalTok{ tree\_data }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(Event }\SpecialCharTok{==} \DecValTok{1}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}       \CommentTok{\# Filtrowanie, aby uwzględnić tylko Event = 1}
+  \FunctionTok{group\_by}\NormalTok{(Time) }\SpecialCharTok{\%\textgreater{}\%}          \CommentTok{\# Grupowanie według Time}
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{Count =} \FunctionTok{n}\NormalTok{())      }\CommentTok{\# Zliczanie liczby wystąpień}
+
+\CommentTok{\# Podgląd danych zliczonych}
+\FunctionTok{print}\NormalTok{(event\_count)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 44 x 2
+##     Time Count
+##    <int> <int>
+##  1    15     2
+##  2    17     4
+##  3    18     8
+##  4    19     2
+##  5    20     5
+##  6    21     6
+##  7    22     8
+##  8    23     8
+##  9    24    10
+## 10    25     1
+## # i 34 more rows
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Tworzenie wykresu}
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ event\_count, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ Time, }\AttributeTok{y =}\NormalTok{ Count)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{stat =} \StringTok{"identity"}\NormalTok{, }\AttributeTok{fill =} \StringTok{"blue"}\NormalTok{) }\SpecialCharTok{+}  \CommentTok{\# Słupki}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Liczba Event (wartość 1) w czasie"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Czas (Time)"}\NormalTok{,}
+       \AttributeTok{y =} \StringTok{"Liczba Event (1)"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()  }\CommentTok{\# Użycie minimalistycznego stylu}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{AHZ_projekt---siewki_files/figure-latex/unnamed-chunk-26-1.pdf}
+
+Aby udowodnić czy ta hipoteza jest prawdą (o tym, że ilość zdarzeń w 63
+dniu eksperymentu) jest istotna statystycznie (a więc zniekształca nasz
+wynik) zbudujemy model logitowy. Gdzie zbadamy występowanie zdarzewń w
+dniu 63 dniu eksperymentu kontra pozostałe dni.
+
+\subsection{Model Logit:}\label{model-logit}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Dodanie nowej zmiennej do ramki cleaned\_tree\_data i filtrowanie dla Event == 1 i dnia 63}
+\NormalTok{logit\_tree\_data }\OtherTok{\textless{}{-}}\NormalTok{ cleaned\_tree\_data }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{New\_Variable =} \FunctionTok{ifelse}\NormalTok{(Time }\SpecialCharTok{==} \DecValTok{63}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(Event }\SpecialCharTok{==} \DecValTok{1}\NormalTok{)}
+
+\CommentTok{\# Wyświetlenie danych}
+\FunctionTok{View}\NormalTok{(logit\_tree\_data)}
+
+\CommentTok{\# Model logitowy}
+\NormalTok{logit\_model }\OtherTok{\textless{}{-}} \FunctionTok{glm}\NormalTok{(}
+\NormalTok{  New\_Variable }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Species }\SpecialCharTok{+}\NormalTok{ Light }\SpecialCharTok{+}\NormalTok{ Microbe }\SpecialCharTok{+} 
+    \FunctionTok{factor}\NormalTok{(NSC\_Imp\_quartiles) }\SpecialCharTok{+} \FunctionTok{factor}\NormalTok{(LIG\_Imp\_quartiles),}
+  \AttributeTok{data =}\NormalTok{ logit\_tree\_data,}
+  \AttributeTok{family =}\NormalTok{ binomial}
+\NormalTok{)}
+
+\CommentTok{\# Podsumowanie modelu}
+\FunctionTok{summary}\NormalTok{(logit\_model)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## glm(formula = New_Variable ~ Species + Light + Microbe + factor(NSC_Imp_quartiles) + 
+##     factor(LIG_Imp_quartiles), family = binomial, data = logit_tree_data)
+## 
+## Coefficients:
+##                             Estimate Std. Error z value Pr(>|z|)    
+## (Intercept)                  1.14795    0.50182   2.288 0.022161 *  
+## SpeciesAcru                 -0.15392    0.25387  -0.606 0.544325    
+## SpeciesAcsa                  0.53963    0.27402   1.969 0.048916 *  
+## LightLow                    -1.03310    0.31294  -3.301 0.000962 ***
+## MicrobeControl               1.47618    0.34653   4.260 2.05e-05 ***
+## MicrobeLarge                 0.26706    0.27654   0.966 0.334188    
+## MicrobeSmall                -0.72393    0.28253  -2.562 0.010398 *  
+## factor(NSC_Imp_quartiles)Q2 -0.07867    0.31197  -0.252 0.800909    
+## factor(NSC_Imp_quartiles)Q3 -0.03462    0.40250  -0.086 0.931448    
+## factor(NSC_Imp_quartiles)Q4  0.07327    0.44013   0.166 0.867781    
+## factor(LIG_Imp_quartiles)Q2 -0.36799    0.31739  -1.159 0.246276    
+## factor(LIG_Imp_quartiles)Q3 -0.36099    0.33458  -1.079 0.280614    
+## factor(LIG_Imp_quartiles)Q4 -0.45249    0.36726  -1.232 0.217923    
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## (Dispersion parameter for binomial family taken to be 1)
+## 
+##     Null deviance: 671.76  on 505  degrees of freedom
+## Residual deviance: 579.11  on 493  degrees of freedom
+## AIC: 605.11
+## 
+## Number of Fisher Scoring iterations: 4
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Redukcja modelu do zmiennych istotnych}
+\FunctionTok{library}\NormalTok{(MASS)}
+\NormalTok{logit\_model\_reduced }\OtherTok{\textless{}{-}} \FunctionTok{stepAIC}\NormalTok{(logit\_model,}\AttributeTok{direction=}\StringTok{"backward"}\NormalTok{) }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Start:  AIC=605.11
+## New_Variable ~ Species + Light + Microbe + factor(NSC_Imp_quartiles) + 
+##     factor(LIG_Imp_quartiles)
+## 
+##                             Df Deviance    AIC
+## - factor(NSC_Imp_quartiles)  3   579.34 599.34
+## - factor(LIG_Imp_quartiles)  3   581.04 601.04
+## <none>                           579.11 605.11
+## - Species                    2   586.39 608.39
+## - Light                      1   590.37 614.37
+## - Microbe                    3   629.02 649.02
+## 
+## Step:  AIC=599.34
+## New_Variable ~ Species + Light + Microbe + factor(LIG_Imp_quartiles)
+## 
+##                             Df Deviance    AIC
+## - factor(LIG_Imp_quartiles)  3   581.44 595.44
+## <none>                           579.34 599.34
+## - Species                    2   586.93 602.93
+## - Light                      1   607.01 625.01
+## - Microbe                    3   634.05 648.05
+## 
+## Step:  AIC=595.44
+## New_Variable ~ Species + Light + Microbe
+## 
+##           Df Deviance    AIC
+## <none>         581.44 595.44
+## - Species  2   588.60 598.60
+## - Light    1   607.73 619.73
+## - Microbe  3   637.03 645.03
+\end{verbatim}
+
+Model logitowy został zastosowany do analizy występowania zdarzeń
+(śmierci drzew) w 63 dniu eksperymentu. Zmienna New\_Variable przyjmuje
+wartość 1 dla zdarzeń w dniu 63 i 0 dla pozostałych.
+
+Nasze wyniki pozwalają nam podzielić zmienne w początkowym modelu na
+istotne i nieistotne:
+
+Istotne p \textless{} 0.05
+
+Intercept: p = 0.022 SpeciesAcsa: p = 0.0489 LightLow: p \textless{}
+0.001 MicrobeControl: p \textless{} 0.001 MicrobeSmall: p = 0.0104
+
+Nieistotne p \textgreater{} 0.05
+
+SpeciesAcru MicrobeLarge factor(NSC\_Imp\_quartiles)
+factor(LIG\_Imp\_quartiles)
+
+Statystyki modelu: AIC - 605.11 Null Deviance (Odchylenie zerowe) -
+671.76 (pokazuje poziom błędu dla modelu bez zmiennych wyjaśniających)
+Residual Deviance (Odchylenie resztowe) - 579.11 (wskazuje na poprawę
+dopasowania po uwzględnieniu zmiennych.)
+
+Spadek z 671.76 do 579.11 oznacza, że uwzględnienie zmiennych
+wyjaśniających znacząco poprawiło dopasowanie modelu.
+
+Kryterium AIC-Im niższa wartość AIC, tym lepsze dopasowanie modelu przy
+uwzględnieniu liczby zmiennych.
+
+Początkowe AIC - 605.11
+
+Krok 1: Usunięto factor(NSC\_Imp\_quartiles) (AIC = 599.34). Krok 2:
+Usunięto factor(LIG\_Imp\_quartiles) (AIC = 595.44).
+
+Po drugim kroku nasze AIC jest najniższe, więc ten model uznajemy za
+ostateczny, ponieważ wskazuje na najlepsze dopasowanie.
+
+Interpretacja zmiennych w ostatecznym modelu:
+
+Istotne zmienne w ostatecznym modelu (p \textless{} 0.05):
+
+Intercept - Wskazuje bazowe prawdopodobieństwo zdarzenia w dniu 63, przy
+założeniu, że wszystkie zmienne predykcyjne są na poziomie
+referencyjnym.
+
+SpeciesAcsa - Gatunek Acsa wykazuje istotny pozytywny wpływ na
+występowanie zdarzenia w dniu 63 w porównaniu do gatunku referencyjnego
+(Acne).
+
+LightLow - Niskie oświetlenie istotnie zmniejsza prawdopodobieństwo
+zdarzenia w dniu 63 w porównaniu do grupy referencyjnej.
+
+MicrobeControl - Mikrob kontrolny znacząco zwiększa prawdopodobieństwo
+zdarzenia w dniu 63 w porównaniu do grupy referencyjnej.
+
+MicrobeSmall - Mały mikrob istotnie zmniejsza prawdopodobieństwo
+zdarzenia w dniu 63 w porównaniu do grupy referencyjnej.
+
+Zmienne nieistotne (p \textgreater{} 0.05):
+
+SpeciesAcru: Brak istotnego wpływu gatunku Acru na prawdopodobieństwo
+zdarzenia w dniu 63.
+
+MicrobeLarge: Nie wykazuje istotnego wpływu na zdarzenia w dniu 63
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Diagnostyka modelu}
+\CommentTok{\# Wykres reszt}
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{, }\DecValTok{2}\NormalTok{))}
+\FunctionTok{plot}\NormalTok{(logit\_model\_reduced)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{AHZ_projekt---siewki_files/figure-latex/unnamed-chunk-28-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Analiza reszt}
+\FunctionTok{library}\NormalTok{(broom)}
+\FunctionTok{library}\NormalTok{(ggplot2)}
+
+\CommentTok{\# Wyciągnięcie reszt}
+\NormalTok{logit\_tree\_data}\SpecialCharTok{$}\NormalTok{residuals }\OtherTok{\textless{}{-}} \FunctionTok{residuals}\NormalTok{(logit\_model\_reduced, }\AttributeTok{type =} \StringTok{"deviance"}\NormalTok{)}
+
+\CommentTok{\# Wykres reszt względem dopasowanej wartości}
+\FunctionTok{ggplot}\NormalTok{(logit\_tree\_data, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{fitted}\NormalTok{(logit\_model\_reduced), }\AttributeTok{y =}\NormalTok{ residuals)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{geom\_hline}\NormalTok{(}\AttributeTok{yintercept =} \DecValTok{0}\NormalTok{, }\AttributeTok{linetype =} \StringTok{"dashed"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Reszty względem dopasowanej wartości"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Dopasowane wartości"}\NormalTok{,}
+       \AttributeTok{y =} \StringTok{"Reszty"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{AHZ_projekt---siewki_files/figure-latex/unnamed-chunk-28-2.pdf}
+Wykres diagnostyczny dla modelu logitowego:
+
+1.Residuals vs.~Fitted: Wykres przedstawia reszty (różnice między
+wartościami obserwowanymi a przewidywanymi przez model) w funkcji
+dopasowanych wartości. Na wykresie widzimy, że punkty są stosunkowo
+równomiernie rozmieszczone wokół linii, co sugeruje, że model nie
+wykazuje poważnych błędów systematycznych.
+
+2.Q-Q Residuals
+
+Wykres kwantylowo-kwantylowy porównuje rozkład reszt z teoretycznym
+rozkładem reszt rozkładu normalnego. Na widocznym wykresie większość
+punktów układa się wzdłuż linii prostej, co sugeruje, że reszty mają
+rozkład zbliżony do normalnego, ale pewne odchylenia na krańcach mogą
+wskazywać na obserwacje nietypowe.
+
+3.Scale-Location:
+
+Wykres, który służy do analizy homoskedastyczności- jednorodności
+wariancji. NA widocznym wykresie rozkład punktów nie wykazuje wyraźnego
+trendu, co wskazuje na stałość wariancji reszt.
+
+4.Residuals vs.~Leverage:
+
+Wykres, który identyfikuje punkty odstające, które mogą mieć duży wpływ
+na model. Obserwacje 238 i 249 są bardziej wpływowe niż inne, ale nie na
+tyle, aby wymagały podjęcia działań. Ten wykres sugeruje, że model jest
+stabilny pod względem wpływu poszczególnych obserwacji.
+
+Wnioski: Przeprowadzona analiza diagnostyczna wskazuje na brak poważnych
+błędów systematycznych.Reszty są równomiernie rozmieszczone wokół
+dopasowanych wartości, co sugeruje, że model nie narusza założenia
+liniowości. Wykresy Q-Q potwierdzają, że reszty są zbliżone do rozkładu
+normalnego, choć drobne odchylenia na krańcach wskazują na obecność
+nietypowych obserwacji, które mogą wymagać dalszej uwagi. Jednocześnie
+analiza homoskedastyczności nie ujawnia wyraźnych problemów związanych z
+jednorodnością wariancji reszt, co świadczy o stabilności modelu. Wykres
+Residuals vs.~Leverage pokazuje, że chociaż obserwacje 238 i 249 mają
+pewien wpływ na model, to ich znaczenie nie jest na tyle duże, aby
+negatywnie wpływać na stabilność wyników. Ogólnie rzecz biorąc, model
+logitowy dobrze spełnia swoje założenia i jest odpowiedni do analizy
+zależności między zmiennymi.
+
+\end{document}
